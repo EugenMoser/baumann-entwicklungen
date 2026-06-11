@@ -35,6 +35,7 @@ function ProductCategory({
 }) {
   const allProducts = staticProducts;
   const category = allProducts?.[0]?.category;
+  const currentSection = sections.find((s) => s.category === category);
   const [filteredProducts, setFilteredProducts] = useState([]);
 
   useEffect(() => {
@@ -68,17 +69,15 @@ function ProductCategory({
           // SEO-optimierter Titel
           const seoTitle = `${section.name} | Baumann Kunststoffspritzgussteile`;
 
-          // SEO-optimierte Beschreibung
-          const productNamesList = allProductNames.slice(0, 5).join(", ");
-          const seoDescription = `${
-            section.name
-          }: ${productNamesList}. Kunststoffspritzgussteile von Baumann Entwicklungen. ${
-            allArticleNumbers.length
-              ? `Artikelnummern: ${allArticleNumbers
-                  .slice(0, 8)
-                  .join(", ")}`
-              : ""
-          }`.slice(0, 320);
+          // SEO-optimierte Beschreibung (kuratierter Text aus constants.js)
+          const seoDescription =
+            section.description ||
+            `${section.name}: ${allProductNames
+              .slice(0, 5)
+              .join(", ")}. Kunststoffspritzgussteile von Baumann Entwicklungen.`.slice(
+              0,
+              320,
+            );
 
           // Keywords mit Artikelnummern und Produktnamen erweitern
           const seoKeywords = [
@@ -218,6 +217,13 @@ function ProductCategory({
         }
       })}
 
+      {currentSection && !searchInputText?.length && (
+        <>
+          <StyledH1>{currentSection.name}</StyledH1>
+          <StyledIntro>{currentSection.description}</StyledIntro>
+        </>
+      )}
+
       {productsToShow?.length ? (
         <ProductList
           products={productsToShow}
@@ -237,4 +243,18 @@ const StyledParagraph = styled.p`
   color: var(--red);
   margin: 3rem 0;
   text-align: center;
+`;
+
+const StyledH1 = styled.h1`
+  text-align: start;
+  font-size: 2rem;
+  margin: 1rem 0 0.5rem;
+
+  @media (max-width: 780px) {
+    font-size: 1.5rem;
+  }
+`;
+
+const StyledIntro = styled.p`
+  margin-bottom: 1.5rem;
 `;

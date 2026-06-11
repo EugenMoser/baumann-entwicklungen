@@ -141,7 +141,7 @@ function HomeHead() {
       </title>
       <meta
         name="description"
-        content={strings.companyDescription}
+        content={strings.seoDescription}
       />
       <meta
         name="keywords"
@@ -175,7 +175,7 @@ function HomeHead() {
       />
       <meta
         property="og:description"
-        content={strings.companyDescription}
+        content={strings.seoDescription}
       />
       <meta
         property="og:site_name"
@@ -201,7 +201,7 @@ function HomeHead() {
       />
       <meta
         property="twitter:description"
-        content={strings.companyDescription}
+        content={strings.seoDescription}
       />
       <meta
         property="twitter:image"

@@ -7,6 +7,10 @@ const strings = {
   companyWelcome: "Willkommen auf unserer Webseite",
   companyDescription: `Wir entwickeln und produzieren im Allgäu seit ${difYear} Jahren Spritzgussteile für die Caravan Industrie. Für diesen Markt ist ein großes Sortiment an Möbelteilen, Halterungen, Lüftungsteilen und Dichtungen entstanden. Mit dem 1984 gegründeten Unternehmen Wilfried Baumann Spritzgussteile wurde der Grundstein für das heute in zweiter Generation inhabergeführte Familienunternehmen Tilo Baumann Spritzgussteile e.K. gelegt. Wir fertigen präzise Spritzgussteile aus Thermoplasten und Elastomeren auf modernen Arburg Spritzgussmaschinen mit 15 bis 220 Tonnen Schließkraft und bis 650 Gramm Schussgewicht. Konstruktion, Fertigung und Wartung der Formen erfolgen im hauseigenen Werkzeugbau. Dadurch gewährleisten wir kurze Reaktionszeiten, hohe Flexibilität und eine gleichbleibend hohe Qualität. Unser Qualitäts- und Umweltmanagement ist nach ISO 9001 und ISO 14001 zertifiziert.`,
 
+  // Kurze Beschreibung für Meta-Description (Google schneidet bei ~155 Zeichen ab)
+  seoDescription:
+    "Spritzgussteile für die Caravan- und Möbelindustrie aus dem Allgäu: Möbelteile, Halterungen, Lüftungsteile und Dichtungen. ISO 9001 und ISO 14001 zertifiziert.",
+
   companyKeywords:
     "Baumann Tilo, Tilo, Wilfried Baumann, Wilfried, Spritzguss, Baumann Spritzgussteile, Kunststoffspritzgussteile, Kunststoffspritzguss, Kunststoffspritzerei, Spritzerei, Werkzeugbau, Formenbau, Entwicklung, Kunststoff, Gestratz, Möbelbereich, Möbelkunststoffteile, Halterungsbereich, Kunststoffhalterung, Wasserbereich, Wassertank, Lüftungsbereich, Heizung, Elektrobereich, Gehäuse",
 

@@ -5,6 +5,10 @@ module.exports = {
   outDir: "out",
   changefreq: "weekly",
   priority: 0.7,
+  // Kein lastmod: Bei jedem Build "jetzt" als Änderungsdatum zu melden,
+  // obwohl sich die Inhalte nicht geändert haben, lässt Google dem
+  // lastmod-Wert misstrauen. Lieber weglassen als falsch setzen.
+  autoLastmod: false,
   transform: async (config, path) => {
     // Produktdetailseiten höhere Priorität geben
     if (path.match(/\/products\/[^/]+\/[^/]+$/)) {
@@ -12,7 +16,6 @@ module.exports = {
         loc: path,
         changefreq: "monthly",
         priority: 0.9,
-        lastmod: new Date().toISOString(),
       };
     }
     // Kategorieseiten
@@ -21,7 +24,6 @@ module.exports = {
         loc: path,
         changefreq: "weekly",
         priority: 0.8,
-        lastmod: new Date().toISOString(),
       };
     }
     // Startseite
@@ -30,14 +32,12 @@ module.exports = {
         loc: path,
         changefreq: "weekly",
         priority: 1.0,
-        lastmod: new Date().toISOString(),
       };
     }
     return {
       loc: path,
       changefreq: config.changefreq,
       priority: config.priority,
-      lastmod: new Date().toISOString(),
     };
   },
   robotsTxtOptions: {
