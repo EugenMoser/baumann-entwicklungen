@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import localFont from "@next/font/local";
+import localFont from "next/font/local";
 
 import Layout from "../components/Layout";
 import GlobalStyles from "../components/Style/GlobalStyles";

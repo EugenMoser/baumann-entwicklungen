@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Statischer Export. Ersetzt seit Next 13.3 das separate `next export`,
+  // das in 13.5 deprecated ist. `next build` schreibt direkt nach out/.
+  output: "export",
   reactStrictMode: true,
   swcMinify: true,
   compiler: {
@@ -8,40 +11,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  async headers() {
-    return [
-      {
-        // Next.js Static-Assets (JS, CSS) – 1 Jahr, unveränderlich
-        source: "/_next/static/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        // Schriftarten – 1 Jahr, unveränderlich
-        source: "/fonts/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        // Bilder – 1 Woche frisch, danach stale-while-revalidate
-        source: "/images/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
-    ];
-  },
+  // Kein headers() hier: Bei "output: export" gibt es keinen Next.js-Server,
+  // der Header setzen könnte – Next bricht den Build dabei sogar ab.
+  // Die Cache-Header setzt ausschließlich public/.htaccess (mod_expires /
+  // mod_headers) auf dem Apache bei IONOS.
 };
 
 module.exports = nextConfig;

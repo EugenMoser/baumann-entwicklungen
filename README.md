@@ -1,6 +1,6 @@
 # baumann-entwicklungen.de
 
-Unternehmenswebsite der Baumann Entwicklungen GmbH – gebaut mit **Next.js 13** als statischer Export, gehostet auf einem Apache-Server (IONOS/1&1).
+Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.js 13** als statischer Export, gehostet auf einem Apache-Server (IONOS/1&1).
 
 ---
 
@@ -114,10 +114,17 @@ npm run build
 ```
 
 Dieser Befehl führt folgende Schritte aus:
-1. `next build` – kompiliert und optimiert die App
-2. `next export` – erzeugt einen vollständig statischen HTML/CSS/JS-Export im Ordner `out/`
-3. `next-sitemap` – generiert `sitemap.xml` und `robots.txt` in `out/`
-4. `node scripts/generate-image-sitemap.js` – erstellt zusätzlich `sitemap-images.xml`
+1. `next build` – kompiliert die App und erzeugt durch `output: "export"` in
+   `next.config.js` direkt den statischen HTML/CSS/JS-Export im Ordner `out/`
+2. `next-sitemap` – generiert `sitemap.xml` und `robots.txt` in `out/`
+3. `node scripts/generate-image-sitemap.js` – erstellt zusätzlich `sitemap-images.xml`
+
+> **Vor jedem Build die Datenbank starten.** Ist sie nicht erreichbar, bricht der
+> Build **nicht** ab, sondern erzeugt einen Export komplett ohne Produktseiten.
+> Nach dem Build daher immer prüfen:
+> ```bash
+> find out/products -mindepth 2 -name '*.html' | wc -l   # muss > 0 sein
+> ```
 
 ### Deployment
 
