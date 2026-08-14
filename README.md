@@ -13,7 +13,6 @@ Unternehmenswebsite der Baumann Entwicklungen GmbH – gebaut mit **Next.js 13**
 | Icons | MUI Icons, MDI (Material Design Icons), React Icons |
 | Datenbank | PostgreSQL via Vercel/Neon (Pooling) |
 | Tests | Jest + Testing Library |
-| Komponenten-Doku | Storybook 6 |
 | Deployment | Statischer Export → Apache (IONOS) |
 | Sitemap | next-sitemap + custom Image-Sitemap-Script |
 
@@ -56,7 +55,6 @@ Unternehmenswebsite der Baumann Entwicklungen GmbH – gebaut mit **Next.js 13**
 │   └── certificates/
 ├── scripts/                # Build-Hilfsskripte
 │   └── generate-image-sitemap.js
-├── .storybook/             # Storybook-Konfiguration
 ├── .htaccess               # Apache-Konfiguration (Root-Verzeichnis, Redirect non-www → www)
 ├── next.config.js          # Next.js-Konfiguration
 ├── next-sitemap.config.js  # Sitemap-Konfiguration
@@ -95,14 +93,6 @@ npm run dev
 ```
 
 Die App läuft unter `http://localhost:3000`.
-
-### Storybook starten
-
-```bash
-npm run storybook
-```
-
-Storybook läuft unter `http://localhost:6006`.
 
 ---
 
