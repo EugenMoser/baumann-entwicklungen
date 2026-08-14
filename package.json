@@ -33,6 +33,7 @@
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.4.3",
+    "dotenv": "^17.4.2",
     "eslint": "8.27.0",
     "eslint-config-next": "13.5.11",
     "eslint-config-prettier": "^10.1.8",
