@@ -11,7 +11,7 @@ Unternehmenswebsite der Baumann Entwicklungen GmbH – gebaut mit **Next.js 13**
 | Framework | Next.js 13 (React 18) |
 | Styling | MUI (Material UI v5), Emotion, Styled Components |
 | Icons | MUI Icons, MDI (Material Design Icons), React Icons |
-| Datenbank | PostgreSQL via Vercel/Neon (Pooling) |
+| Datenbank | MySQL (mysql2) – nur zur Build-Zeit, siehe Hinweis unten |
 | Tests | Jest + Testing Library |
 | Deployment | Statischer Export → Apache (IONOS) |
 | Sitemap | next-sitemap + custom Image-Sitemap-Script |
@@ -27,7 +27,7 @@ Unternehmenswebsite der Baumann Entwicklungen GmbH – gebaut mit **Next.js 13**
 │   ├── quality.js          # Qualitätsseite
 │   ├── imprint.js          # Impressum
 │   ├── privacy.js          # Datenschutz
-│   └── api/                # API-Routen (Datenbankzugriff)
+│   └── api/                # API-Route (nur `next dev`; im statischen Export nicht enthalten)
 ├── components/             # Wiederverwendbare UI-Komponenten
 │   ├── Articles/           # Artikelliste / Produktartikel
 │   ├── ColorButtons/       # Farbauswahl-Buttons
@@ -85,6 +85,15 @@ cp .env .env.local
 ```
 
 > **Achtung:** Die `.env`-Datei enthält Zugangsdaten und darf **nicht** in das Repository committed werden.
+
+#### Rolle der Datenbank
+
+Die MySQL-Datenbank wird ausschließlich **zur Build-Zeit** gelesen: `getStaticPaths`
+und `getStaticProps` in `pages/products/…` fragen sie ab und backen das Ergebnis in
+statisches HTML. Die auf IONOS ausgelieferte Seite hat **keine** Datenbankverbindung.
+
+Praktische Folge: Ohne erreichbare Datenbank erzeugt `npm run build` keine
+Produktseiten. Vor jedem Deployment muss die DB also laufen.
 
 ### Entwicklungsserver starten
 
