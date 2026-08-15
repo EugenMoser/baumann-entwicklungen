@@ -1,8 +1,9 @@
 import { createDbConnection } from './dbconnection';
 
 export async function getAllProductsFromDB() {
+  let dbconnection;
   try {
-    const dbconnection = await createDbConnection();
+    dbconnection = await createDbConnection();
     const query = `
       SELECT product.*,
       (
@@ -38,13 +39,26 @@ export async function getAllProductsFromDB() {
       FROM product
     `;
     const [data] = await dbconnection.execute(query);
-    dbconnection.end();
+
+    // An empty result is always a failure here, never a legitimate state:
+    // getStaticPaths would produce no paths and the static export would ship
+    // without a single product page.
+    if (data.length === 0) {
+      throw new Error(
+        "product query returned 0 rows - is the correct database selected?",
+      );
+    }
+
     return data;
   } catch (error) {
-    console.error(
-      "Fehler beim Abrufen der Produkte aus DB:",
-      error.message,
+    // Deliberately not swallowed. Returning [] on failure let `next build`
+    // finish with exit code 0 and emit an export containing none of the 126
+    // product pages - a deployment would then silently delete them all.
+    throw new Error(
+      `failed to read products from database: ${error.message}`,
+      { cause: error },
     );
-    return [];
+  } finally {
+    await dbconnection?.end();
   }
 }
