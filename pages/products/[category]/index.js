@@ -220,7 +220,15 @@ function ProductCategory({
       {currentSection && !searchInputText?.length && (
         <>
           <StyledH1>{currentSection.name}</StyledH1>
-          <StyledIntro>{currentSection.description}</StyledIntro>
+          {/* intro statt description: description ist auf Meta-Tag-Länge
+              zugeschnitten und als Seitentext zu dünn. */}
+          <StyledIntro>
+            {(currentSection.intro ?? [currentSection.description]).map(
+              (paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ),
+            )}
+          </StyledIntro>
         </>
       )}
 
@@ -255,6 +263,11 @@ const StyledH1 = styled.h1`
   }
 `;
 
-const StyledIntro = styled.p`
+const StyledIntro = styled.div`
   margin-bottom: 1.5rem;
+  max-width: 75ch;
+
+  p {
+    margin-bottom: 0.75rem;
+  }
 `;
