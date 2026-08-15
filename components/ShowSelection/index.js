@@ -1,6 +1,7 @@
 import Link from "next/link";
 import styled from "styled-components";
 
+import { getArticlePackagingUnits } from "../../helpers/services";
 import { getEmailBody, strings } from "../../helpers/strings";
 
 export default function ShowSelection({ selectedArticle, selectedColor }) {
@@ -10,9 +11,9 @@ export default function ShowSelection({ selectedArticle, selectedColor }) {
   const fullArticleNumber =
     selectedArticle && selectedArticle.article_number + colorSuffix;
 
-  function addThousandSeparator(num) {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
+  const packagingUnits = selectedArticle
+    ? getArticlePackagingUnits(selectedArticle)
+    : [];
 
   return (
     <StyledResultSection>
@@ -41,18 +42,13 @@ export default function ShowSelection({ selectedArticle, selectedColor }) {
           <StyledVpe>
             <StyledLabel>{strings.vpeLabel}</StyledLabel>
             <StyledList>
-              {selectedArticle.vpe1 && (
-                <li>{addThousandSeparator(selectedArticle.vpe1)} Stück</li>
-              )}
-              {selectedArticle.vpe2 && (
-                <li>{addThousandSeparator(selectedArticle.vpe2)} Stück</li>
-              )}
-              {selectedArticle.vpe3 && (
-                <li>{addThousandSeparator(selectedArticle.vpe3)} Stück</li>
-              )}
-              {selectedArticle.vpe4 && (
-                <li>{addThousandSeparator(selectedArticle.vpe4)} Stück</li>
-              )}
+              {packagingUnits.map((unit, index) => (
+                // Index as key: fixed order, and two vpe fields may hold
+                // the same value.
+                <li key={index}>
+                  {unit} {strings.articleTableUnit}
+                </li>
+              ))}
             </StyledList>
           </StyledVpe>
           <StyledInputLink

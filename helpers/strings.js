@@ -62,6 +62,18 @@ const strings = {
   specialsLabel: "Besonderheiten:",
   vpeLabel: "Mögliche Verpackungseinheiten (VPE):",
 
+  //Article table
+  articleTableHeadline: "Artikelnummern und Ausführungen",
+  articleTableNumberColumn: "Art.-Nr.",
+  articleTableDetailsColumn: "Ausführung",
+  articleTableVpeColumn: "Verpackungseinheiten (VPE)",
+  articleTableNoDetails: "—",
+  articleTableUnit: "Stück",
+  colorVariantsHeadline: "Farbvarianten",
+  colorVariantsBaseNote: "Die angegebenen Artikelnummern gelten für",
+  colorVariantsSuffixNote:
+    "Für die übrigen Farben wird die Farb-Nr. an die Artikelnummer angehängt:",
+
   chooseProductAndColor: " Bitte Produkt-Variante und Farbe auswählen.",
 };
 

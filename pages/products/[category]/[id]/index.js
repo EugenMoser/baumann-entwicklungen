@@ -10,6 +10,7 @@ import styled from "styled-components";
 import { mdiChevronLeft } from "@mdi/js";
 import Icon from "@mdi/react";
 
+import ArticleTable from "../../../../components/ArticleTable";
 import Articles from "../../../../components/Articles";
 import ColorButtons from "../../../../components/ColorButtons";
 import ShowSelection from "../../../../components/ShowSelection";
@@ -410,6 +411,12 @@ function ProductDetails({ staticProduct, category, searchInputText }) {
           />
         </ArticleWrapper>
       </Wrapper>
+
+      <ArticleTable
+        articles={product.articles}
+        colors={product.colors}
+        productName={name}
+      />
     </>
   );
 }
