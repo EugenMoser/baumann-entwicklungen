@@ -10,12 +10,17 @@ import styled from "styled-components";
 import { mdiChevronLeft } from "@mdi/js";
 import Icon from "@mdi/react";
 
-import ArticleTable from "../../../../components/ArticleTable";
 import Articles from "../../../../components/Articles";
 import ColorButtons from "../../../../components/ColorButtons";
+import RelatedProducts from "../../../../components/RelatedProducts";
 import ShowSelection from "../../../../components/ShowSelection";
 import { baseUrl } from "../../../../helpers/constants";
 import { getAllProductsFromDB } from "../../../../helpers/db-services";
+import {
+  formatEnumeration,
+  getRelatedProducts,
+  toProductTeaser,
+} from "../../../../helpers/services";
 import { strings } from "../../../../helpers/strings";
 
 export async function getStaticPaths() {
@@ -35,15 +40,29 @@ export async function getStaticProps(context) {
   const filteredProduct = products.filter(
     (product) => product.product_id.toString() === id,
   );
+
+  // Computed here rather than in the component: only the teaser fields of
+  // the related products ship to the browser, not all 126 records.
+  const relatedProducts = getRelatedProducts(
+    products,
+    filteredProduct[0],
+  ).map(toProductTeaser);
+
   return {
     props: {
       staticProduct: filteredProduct,
       category,
+      relatedProducts,
     },
   };
 }
 
-function ProductDetails({ staticProduct, category, searchInputText }) {
+function ProductDetails({
+  staticProduct,
+  category,
+  relatedProducts,
+  searchInputText,
+}) {
   const product = staticProduct[0];
 
   const router = useRouter();
@@ -127,13 +146,18 @@ function ProductDetails({ staticProduct, category, searchInputText }) {
   const ogImage = image1 ? `${baseUrl}${image1}` : "";
   const currentUrl = `${baseUrl}/products/${category}/${product.product_id}`;
 
-  // Artikelnummern für SEO extrahieren
-  const articleNumbers = product.articles
-    ? product.articles
-        .sort((a, b) => a.article_prio - b.article_prio)
-        .map((a) => a.article_number)
-        .filter(Boolean)
+  // Einmal sortieren und überall wiederverwenden. Vorher sortierte die
+  // Artikelnummern-Zeile product.articles in-place; Beschreibungen und
+  // Structured Data weiter unten hingen unbeabsichtigt an diesem Nebeneffekt.
+  const sortedArticles = product.articles
+    ? [...product.articles].sort(
+        (a, b) => a.article_prio - b.article_prio,
+      )
     : [];
+
+  const articleNumbers = sortedArticles
+    .map((a) => a.article_number)
+    .filter(Boolean);
   const articleNumbersString = articleNumbers.join(", ");
   const articleNumbersShort = articleNumbers.slice(0, 3).join(", ");
 
@@ -192,34 +216,29 @@ function ProductDetails({ staticProduct, category, searchInputText }) {
   };
 
   // Artikel-Beschreibungen für strukturierte Daten
-  const articleDescriptions = product.articles
-    ? product.articles
-        .filter((a) => a.article_number && a.article_description)
-        .map((a) => `${a.article_number}: ${a.article_description}`)
-        .join(". ")
-    : "";
+  const articleDescriptions = sortedArticles
+    .filter((a) => a.article_number && a.article_description)
+    .map((a) => `${a.article_number}: ${a.article_description}`)
+    .join(". ");
 
   const fullDescription = [description1, articleDescriptions]
     .filter(Boolean)
     .join(". ");
 
   // Structured Data: Jeder Artikel als eigenes Angebot mit SKU
-  const offers = product.articles
-    ? product.articles
-        .filter((a) => a.article_number)
-        .map((article) => ({
-          "@type": "Offer",
-          sku: article.article_number,
-          name:
-            article.article_description || article.article_name || name,
-          availability: "https://schema.org/InStock",
-          url: currentUrl,
-          seller: {
-            "@type": "Organization",
-            name: "Tilo Baumann Spritzgussteile e.K.",
-          },
-        }))
-    : [];
+  const offers = sortedArticles
+    .filter((a) => a.article_number)
+    .map((article) => ({
+      "@type": "Offer",
+      sku: article.article_number,
+      name: article.article_description || article.article_name || name,
+      availability: "https://schema.org/InStock",
+      url: currentUrl,
+      seller: {
+        "@type": "Organization",
+        name: "Tilo Baumann Spritzgussteile e.K.",
+      },
+    }));
 
   const productStructuredData = {
     "@context": "https://schema.org/",
@@ -368,6 +387,14 @@ function ProductDetails({ staticProduct, category, searchInputText }) {
         </StyledBackButton>
       </StyledHeadlineWrapper>
       <Description1>{description1}</Description1>
+      {articleNumbers.length > 0 && (
+        <StyledArticleNumbers>
+          {articleNumbers.length === 1
+            ? strings.articleNumbersOne
+            : strings.articleNumbersMany}{" "}
+          {formatEnumeration(articleNumbers)}.
+        </StyledArticleNumbers>
+      )}
       <Wrapper>
         <ProductWrapper>
           {description2 && <p>{description2}</p>}
@@ -412,11 +439,7 @@ function ProductDetails({ staticProduct, category, searchInputText }) {
         </ArticleWrapper>
       </Wrapper>
 
-      <ArticleTable
-        articles={product.articles}
-        colors={product.colors}
-        productName={name}
-      />
+      <RelatedProducts products={relatedProducts} />
     </>
   );
 }
@@ -501,6 +524,11 @@ const StyledImageGalleryWrapper = styled.div`
 const Description1 = styled.p`
   font-weight: bold;
   margin-bottom: 1rem;
+`;
+
+const StyledArticleNumbers = styled.p`
+  margin-bottom: 1rem;
+  color: var(--font-color-varant);
 `;
 
 const ArticleWrapper = styled.div`

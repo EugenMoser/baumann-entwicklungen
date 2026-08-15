@@ -46,7 +46,7 @@ export default function ShowSelection({ selectedArticle, selectedColor }) {
                 // Index as key: fixed order, and two vpe fields may hold
                 // the same value.
                 <li key={index}>
-                  {unit} {strings.articleTableUnit}
+                  {unit} {strings.pieceUnit}
                 </li>
               ))}
             </StyledList>
