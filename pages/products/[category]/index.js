@@ -241,6 +241,7 @@ function ProductCategory({
           products={productsToShow}
           category={category}
           setSearchInputText={setSearchInputText}
+          headingLevel="h2"
         />
       ) : (
         <StyledParagraph>kein Produkt gefunden</StyledParagraph>

@@ -20,7 +20,7 @@ function Quality() {
       </p>
       <StyledCertificateWrapper>
         <StyledSingleCertificateWrapper>
-          <StyledH3>Zertifikate ISO_9001</StyledH3>
+          <StyledH2>Zertifikate ISO_9001</StyledH2>
           <StyledCertificateLink>
             <StyledImage
               src="certificates/ISO_9001_DE.png"
@@ -43,7 +43,7 @@ function Quality() {
           </StyledCertificateLink>
         </StyledSingleCertificateWrapper>
         <StyledSingleCertificateWrapper>
-          <StyledH3>Zertifikate ISO_14001</StyledH3>
+          <StyledH2>Zertifikate ISO_14001</StyledH2>
           <StyledCertificateLink>
             <StyledImage
               src="certificates/ISO_14001_DE.png"
@@ -77,7 +77,7 @@ const StyledH1 = styled.h1`
   margin: 1rem 0;
 `;
 
-const StyledH3 = styled.h3`
+const StyledH2 = styled.h2`
   font-size: 1.5rem;
   margin-top: 1rem;
 `;

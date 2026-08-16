@@ -8,7 +8,7 @@ function Imprint() {
     <>
       <StyledH1>{strings.imprint}</StyledH1>
       <StyledAddress>
-        <h4>{strings.imprintAdress}</h4>
+        <h2>{strings.imprintAdress}</h2>
         <div>
           {strings.company}
           <br />
@@ -20,11 +20,11 @@ function Imprint() {
         </div>
 
         <br />
-        <h4>{strings.imprintOwner}</h4>
+        <h2>{strings.imprintOwner}</h2>
         <p>{strings.imprintOwnerName}</p>
 
         <br />
-        <h4>{strings.imprintCommunication}</h4>
+        <h2>{strings.imprintCommunication}</h2>
         <StyledLink href={`tel:${strings.phoneNumber}`}>
           Telefon:<span>{strings.displayPhoneNumber}</span>
         </StyledLink>
@@ -37,14 +37,14 @@ function Imprint() {
       </StyledAddress>
 
       <br />
-      <h4>{strings.imprintRegister}</h4>
+      <h2>{strings.imprintRegister}</h2>
       <p>
         {strings.imprintRegisterCourt} <br />
         {strings.imprintRegisterNumber}
       </p>
 
       <br />
-      <h4>Steuernummer</h4>
+      <h2>Steuernummer</h2>
       <p>
         {strings.imprintUST}
         <br />

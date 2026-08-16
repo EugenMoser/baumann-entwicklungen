@@ -8,6 +8,10 @@ export default function Product({
   hrefProduct,
   setSearchInputText,
   isFirst,
+  // Auf der Kategorieseite steht keine Überschrift über der Liste, dort
+  // ist die Karte selbst die zweite Ebene. Unter "Ähnliche Produkte"
+  // (h2) auf der Detailseite gehört sie eine Ebene tiefer.
+  headingLevel: Heading = "h3",
 }) {
   const seoAltText = [
     product.product_name,
@@ -55,7 +59,7 @@ export default function Product({
         </ImageWrapper>
 
         <TextWrapper>
-          <h3>{product.product_name}</h3>
+          <Heading>{product.product_name}</Heading>
           <p>{product.product_description1}</p>
         </TextWrapper>
       </StyledLink>
@@ -87,17 +91,19 @@ const TextWrapper = styled.div`
   display: flex;
   flex-direction: column;
   margin-right: 1rem;
+  /* h2 und h3: die Überschriftenebene der Karte hängt vom Kontext ab,
+     die Darstellung bleibt in beiden Fällen dieselbe. */
+  h2,
   h3 {
-    /* font-size: var(--large-product-headline); */
     font-size: var(--large-product-headline);
   }
   p {
-    /* font-size: var(--large-product-description); */
     font-size: var(--large-product-description);
     padding-right: 1rem;
   }
 
   @media (max-width: 1400px) {
+    h2,
     h3 {
       font-size: var(--medium-product-headline);
     }
@@ -106,6 +112,7 @@ const TextWrapper = styled.div`
     }
   }
   @media (max-width: 650px) {
+    h2,
     h3 {
       font-size: var(--small-product-headline);
     }

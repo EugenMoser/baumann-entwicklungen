@@ -4,7 +4,12 @@ import styled from "styled-components";
 
 import Product from "../Product";
 
-function ProductList({ products, setSearchInputText, hrefProduct = "" }) {
+function ProductList({
+  products,
+  setSearchInputText,
+  hrefProduct = "",
+  headingLevel,
+}) {
   const sortedProducts = [...products].sort((a, b) => a.prio - b.prio);
 
   const scrollValueRef = useRef(0);
@@ -43,6 +48,7 @@ function ProductList({ products, setSearchInputText, hrefProduct = "" }) {
             hrefProduct={hrefProduct}
             setSearchInputText={setSearchInputText}
             isFirst={index === 0}
+            headingLevel={headingLevel}
           />
         </StyledListItem>
       ))}

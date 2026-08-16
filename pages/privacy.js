@@ -4,9 +4,9 @@ function Privacy() {
   return (
     <>
       <StyledH1>Datenschutz</StyledH1>
-      <StyledH3>Haftungsausschluss:</StyledH3>
+      <StyledH2>Haftungsausschluss:</StyledH2>
 
-      <h4>Haftung für Inhalte</h4>
+      <h3>Haftung für Inhalte</h3>
       <p>
         Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt.
         Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
@@ -24,7 +24,7 @@ function Privacy() {
         diese Inhalte umgehend entfernen.
       </p>
 
-      <h4>Haftung für Links</h4>
+      <h3>Haftung für Links</h3>
       <p>
         Unser Angebot enthält Links zu externen Webseiten Dritter, auf
         deren Inhalte wir keinen Einfluss haben. Deshalb können wir für
@@ -39,7 +39,7 @@ function Privacy() {
         Rechtsverletzungen werden wir derartige Links umgehend entfernen.
       </p>
 
-      <h4>Urheberrecht</h4>
+      <h3>Urheberrecht</h3>
       <p>
         Die durch die Seitenbetreiber erstellten Inhalte und Werke auf
         diesen Seiten unterliegen dem deutschen Urheberrecht. Die
@@ -56,7 +56,7 @@ function Privacy() {
         werden wir derartige Inhalte umgehend entfernen.
       </p>
 
-      <h4>Datenschutz</h4>
+      <h3>Datenschutz</h3>
       <p>
         Die Nutzung unserer Webseite ist in der Regel ohne Angabe
         personenbezogener Daten möglich. Soweit auf unseren Seiten
@@ -91,7 +91,7 @@ const StyledH1 = styled.h1`
   margin: 1rem 0;
 `;
 
-const StyledH3 = styled.h3`
+const StyledH2 = styled.h2`
   font-size: 1.5rem;
   margin-bottom: 1rem;
 `;
