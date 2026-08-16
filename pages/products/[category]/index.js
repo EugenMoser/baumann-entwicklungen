@@ -219,7 +219,11 @@ function ProductCategory({
 
       {currentSection && !searchInputText?.length && (
         <>
-          <StyledH1>{currentSection.name}</StyledH1>
+          {/* headline statt name: "Möbelbereich" ist kein Suchbegriff.
+              name bleibt für Navigation und Breadcrumb. */}
+          <StyledH1>
+            {currentSection.headline ?? currentSection.name}
+          </StyledH1>
           {/* intro statt description: description ist auf Meta-Tag-Länge
               zugeschnitten und als Seitentext zu dünn. */}
           <StyledIntro>

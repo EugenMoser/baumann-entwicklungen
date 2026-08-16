@@ -10,6 +10,7 @@ export const sections = [
   {
     category: "moebel",
     name: "Möbelbereich",
+    headline: "Möbelteile aus Kunststoff für Caravan und Wohnmobil",
     icon: mdiTableFurniture,
     description:
       "Kunststoffspritzgussteile für den Möbelbau in Wohnwagen, Wohnmobil, Caravan und Boot: Schließkeile für Push-Lock-Schlösser, Möbel- und Eckverbinder, Fachbodenträger, Scharniere, Abdeckkappen und Distanzteile. Entwickelt und in Serie gefertigt im Allgäu – passgenau für Serienmöbel und Wohnwagenmöbel.",
@@ -25,6 +26,7 @@ export const sections = [
   {
     category: "halterung",
     name: "Halterungsbereich",
+    headline: "Halterungen und Befestigungsteile aus Kunststoff",
     icon: mdiTournament,
     description:
       "Halterungen und Befestigungsteile aus Kunststoff für Wohnwagen, Wohnmobil und Yacht: Rohrschellen und Schlauchhalter für Wasser-, Gas- und Heizungsleitungen, Türfeststeller, Kleiderstangenhalter und Befestigungsclips. Bewährte Spritzgussteile für die Caravan-Industrie aus eigenem Werkzeugbau.",
@@ -40,6 +42,7 @@ export const sections = [
   {
     category: "wasser",
     name: "Wasserbereich",
+    headline: "Wasser- und Sanitärteile für Caravan und Wohnmobil",
     icon: mdiWaterOutline,
     description:
       "Kunststoffteile für den Frisch- und Abwasserbereich in Caravan und Wohnmobil: Siphons, Tankdichtungen, Tankanschlusswinkel, Bedienschlüssel und Knickschutz für Schläuche. Präzise Spritzgussteile für Wassertank und Wasserleitung im Reisemobil.",
@@ -55,6 +58,7 @@ export const sections = [
   {
     category: "lueftung",
     name: "Lüftungsbereich",
+    headline: "Lüftungs- und Heizungsteile für Wohnwagen und Wohnmobil",
     icon: mdiAirFilter,
     description:
       "Lüftungsteile aus Kunststoff für Wohnwagen, Wohnmobil und Caravan: Belüftungsgitter, Bodenlüfter, Rohrverbinder, Warmluftübergänge und Abdeckrosetten für Heizung und Belüftung. Spritzgussteile für ein optimales Klima im Reisemobil.",
@@ -70,6 +74,7 @@ export const sections = [
   {
     category: "elektro",
     name: "Elektrobereich",
+    headline: "Gehäuse und Halter für die Bordelektrik",
     icon: mdiFlashOutline,
     description:
       "Kunststoffteile für den Elektrobereich in Caravan und Wohnmobil: Platinengehäuse, Abdeckdosen, Halter für LED- und Seitenmarkierungsleuchten sowie Schutzabdeckungen. Spritzgussteile für die Bordelektrik, entwickelt und gefertigt im Allgäu.",

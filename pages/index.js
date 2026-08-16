@@ -51,10 +51,10 @@ function Home({ staticProducts, searchInputText, setSearchInputText }) {
 
     return (
       <>
-        <StyledH1>{strings.companyWelcome}</StyledH1>
+        <StyledH1>{strings.companyHeadline}</StyledH1>
         <StyledParagraph>{strings.companyDescription}</StyledParagraph>
-        <StyledH3>{strings.companyOurAreas}</StyledH3>
-        <StyledSection>
+        <StyledH2>{strings.companyOurAreas}</StyledH2>
+        <StyledSectionList>
           {sections.map((section) => (
             <li key={section.category}>
               <StyledLink href={`/products/${section.category}`}>
@@ -68,7 +68,7 @@ function Home({ staticProducts, searchInputText, setSearchInputText }) {
               </StyledLink>
             </li>
           ))}
-        </StyledSection>
+        </StyledSectionList>
       </>
     );
   }
@@ -235,14 +235,17 @@ const StyledH1 = styled.h1`
   font-size: 2rem;
   margin: 1rem 0;
 `;
-const StyledH3 = styled.h3`
+const StyledH2 = styled.h2`
   display: flex;
   justify-content: center;
   font-size: 1.75rem;
   margin: 2rem 0 1.25rem;
 `;
 
-const StyledSection = styled.section`
+/* <ul> statt <section>: die Kinder sind <li>-Elemente, und die sind
+   ausserhalb einer Liste ungueltiges HTML. */
+const StyledSectionList = styled.ul`
+  list-style: none;
   display: flex;
   flex-direction: column;
   gap: 2rem;
