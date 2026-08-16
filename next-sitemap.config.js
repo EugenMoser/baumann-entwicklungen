@@ -1,3 +1,15 @@
+const fs = require("fs");
+const nodePath = require("path");
+
+// Von scripts/update-lastmod.js gepflegt: pro Seite ein Hash des sichtbaren
+// Textes plus das Datum, an dem sich dieser Hash zuletzt geändert hat.
+const LASTMOD_FILE = nodePath.join(__dirname, "sitemap-lastmod.json");
+const lastmodByPath = fs.existsSync(LASTMOD_FILE)
+  ? JSON.parse(fs.readFileSync(LASTMOD_FILE, "utf8"))
+  : {};
+
+const getLastmod = (path) => lastmodByPath[path]?.lastmod;
+
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: "https://www.baumann-entwicklungen.de",
@@ -5,17 +17,21 @@ module.exports = {
   outDir: "out",
   changefreq: "weekly",
   priority: 0.7,
-  // Kein lastmod: Bei jedem Build "jetzt" als Änderungsdatum zu melden,
-  // obwohl sich die Inhalte nicht geändert haben, lässt Google dem
-  // lastmod-Wert misstrauen. Lieber weglassen als falsch setzen.
+  // autoLastmod würde bei jedem Build "jetzt" melden, auch ohne inhaltliche
+  // Änderung – Google misstraut lastmod dann und ignoriert es. Die Werte
+  // kommen stattdessen aus sitemap-lastmod.json und wandern nur weiter,
+  // wenn sich der sichtbare Text der Seite tatsächlich geändert hat.
   autoLastmod: false,
   transform: async (config, path) => {
+    const lastmod = getLastmod(path);
+
     // Produktdetailseiten höhere Priorität geben
     if (path.match(/\/products\/[^/]+\/[^/]+$/)) {
       return {
         loc: path,
         changefreq: "monthly",
         priority: 0.9,
+        lastmod,
       };
     }
     // Kategorieseiten
@@ -24,6 +40,7 @@ module.exports = {
         loc: path,
         changefreq: "weekly",
         priority: 0.8,
+        lastmod,
       };
     }
     // Startseite
@@ -32,12 +49,14 @@ module.exports = {
         loc: path,
         changefreq: "weekly",
         priority: 1.0,
+        lastmod,
       };
     }
     return {
       loc: path,
       changefreq: config.changefreq,
       priority: config.priority,
+      lastmod,
     };
   },
   robotsTxtOptions: {

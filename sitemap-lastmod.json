@@ -1,0 +1,542 @@
+{
+  "/": {
+    "hash": "7011e254d5771c8f768498f941a01136e4e770e6ed942007e8529f1592a3ebe1",
+    "lastmod": "2026-08-16"
+  },
+  "/imprint": {
+    "hash": "7af94031c0ea5f7d0089d3254d8344c79b5552bbc0b5881944df0474ba844f38",
+    "lastmod": "2026-08-16"
+  },
+  "/privacy": {
+    "hash": "d1ea688fa83d536cc1e8378c308b9f8c9bffb3935cd290171bf57fb357498376",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro": {
+    "hash": "fff30204dfef1661c71d3d3f1f28d1db0c4abfffd815a2284e37f5ce695c8e10",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/113": {
+    "hash": "39405612df9accf03cb5fda350769df445a2cb1cc777878d22a87e5f28077f78",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/114": {
+    "hash": "1dae802481f6a4b5346e5806c80653fb542cd50c93789f9ff869bb4f94a06d00",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/115": {
+    "hash": "5a7eab2be7f97c358867368d0fbbb4b7482740abf81bb0e0188a2aa4001b88bf",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/116": {
+    "hash": "cb1b37a687eab362a9506765eeb94e679615e1a815d8305f89a23fccfceadf50",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/117": {
+    "hash": "d99928d98a7ca0b76f732f6bf8783f5209a99d5c7a3c4ab8b23dead77519e01f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/118": {
+    "hash": "f3071a0db1e1f1e8ea6623aa5631ade7490419ce429ba87f68871f5e19e8fb6f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/119": {
+    "hash": "8ab51c7b15bc2ec8df2badb1f11d050c51a51ace1fc57350c363fdeb49b6a4cc",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/123": {
+    "hash": "be191dd621474253300b6a03b626a05b48b7ca8d931e724b839b330f4c088a40",
+    "lastmod": "2026-08-16"
+  },
+  "/products/elektro/124": {
+    "hash": "ebbd7a054bf7666f5827cc174bb41bd2bcb91704e33fddcf927cfb4c4f8a94f4",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung": {
+    "hash": "631d5e4f27e994c200988f90b2bd8a8ebe8231ca37f6fa50510ccddbfdcb8275",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/122": {
+    "hash": "6eda55fdbd9190e343c68fdeda837e3b0ff384a3bae96b5cc38c1b67e802e627",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/125": {
+    "hash": "d8e133271c50d00d7d8fd3e7f146ba162813a391536502dc5cb75c5561d754ba",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/56": {
+    "hash": "3797f9f391db10a5fc7afa2915e4ddf3eee58dac012a49fa31a9f00252f8c813",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/57": {
+    "hash": "0bf11625923d038a1d3b83199c433d6b875b67600a93c469426a0c3db9e1e4bf",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/58": {
+    "hash": "31553d14c957011767c38c7020b29107af57df8a2d8c5b95851d44e4c36605c5",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/59": {
+    "hash": "c1061918148522e2505195ecf3842ed600d6f2ebcde8ce47f9be3eb6742f02dd",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/60": {
+    "hash": "ee01ec32e198cb7b4ccb12084c056aa9b55aae60d1339c4d1b8af915d9983d2e",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/61": {
+    "hash": "d04f85ae123733cf3423a7aeca2917e05d56252d9781aaf52c97e0bcc939a914",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/62": {
+    "hash": "4a394440fa1090fbd672ace460096b1690ef5ffc38559f907783c3d348799ccc",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/63": {
+    "hash": "ef9ae46602a5801ae4315391aa4799850668605fa9abed97ba4fd3d641114bcd",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/64": {
+    "hash": "369e414bb48fa7f281698900a5d902d6f81f4fb340f0b01b58066df414eaa0e3",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/65": {
+    "hash": "40d283975e55cd88455e13c43a7a02093a4942c811f623482fa2a70c31eec0c2",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/66": {
+    "hash": "d0bf62e2e63f3c9ab37748aed35727777f0565ee0554ed4b0fb3541626944882",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/67": {
+    "hash": "9ee2e6e23d2a71376c9f8dfb44f8259ce49fbb9669e9f0f6bdf1aee0d17b2201",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/68": {
+    "hash": "37f204737fffc5e1bf0f011bb5a875dfc594e31e8b72da9678de3b69df291063",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/69": {
+    "hash": "77dcc5776a2d4d9e04fda0dbd031c0bec499ddeb2935ccec3cb4e4856b0d68fc",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/70": {
+    "hash": "1d491e6ce9987673753a88024a7a9233a2d99875c5cd145824f167b17e3057f3",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/71": {
+    "hash": "339c154580d0125a9ec486f19e12916623e671c6287b861dd42a37130b0cff0d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/72": {
+    "hash": "18192b373facef31f6a2efd953a6a2589c471882c62f41c55f8604b9a012a0b5",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/73": {
+    "hash": "0c55025c6136538af9f336ec2b720fbd2a0d7f3a50054e68fa86eb7478a3389c",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/74": {
+    "hash": "649280746732cef17b345647fca972f4b1cc35666ad92a32135f2616b27ff750",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/75": {
+    "hash": "9dd7c4e99c0622320b7558a57739875305398ece3547001917dfc1b8597d7a29",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/76": {
+    "hash": "85e45c1320bec58f1eb28d82ede6a50b6aa0d1b20d5f291a09f9192809c6aa8e",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/77": {
+    "hash": "a7d6032f8cf3d924cac060bbffbc73c1bcd6aed20e39cdca4c0006253b379fa3",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/78": {
+    "hash": "f437e7b11ab93f23782ce0e612d7bddd88d56030bcb399be6a4036f2209c2fe6",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/79": {
+    "hash": "5b67ee14c23af301a9bc97a94fa8b49c5fc6c5198d3b10acf1d7fac8b14eca57",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/80": {
+    "hash": "22799751ca81e6fa84118c0be9d4bac74fb8688dc33b7129e8989519caf2810e",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/81": {
+    "hash": "672aa61d76026a86023899a1f3c5f881c9cadb86436ea2b9b2e20c6656e51588",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/82": {
+    "hash": "3e6740f0b1f0df047718347af0cb939135db45f7c31ffc54f5ed53828c01828e",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/83": {
+    "hash": "5f93c35b1b95b9e9155869248e524de2a5f2c26c26d38a05e9a21c6b521e5f7b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/84": {
+    "hash": "5006241dd8a633be65d469a776bed7071f9cfa4aa3779d770716a89eebe49622",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/85": {
+    "hash": "8357ebf068d4c6a3347b52192c9ef78e2c8de93aac6f6df5b8460ab698a8fcb6",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/86": {
+    "hash": "4b9c1259c9f4116fbfdca1405d8dd45c4e1a2a131af869e5f4d3ba192fb63666",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/87": {
+    "hash": "5ab951705399088914335ccb05b7d9a4ce3642f5fe6d484617f27398d6095f5b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/88": {
+    "hash": "86111c3d1d045ce9a80054015e53ee044445a55056d18f871151fa50d11871fe",
+    "lastmod": "2026-08-16"
+  },
+  "/products/halterung/89": {
+    "hash": "18aaabe122f1c82bd1c36882103643e6b202fad2bf9871eee5602ddd98a17baf",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung": {
+    "hash": "8139330274505d7e9aa959aa2231c17cedca42f412d66d68e4078cf581c2977b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/102": {
+    "hash": "0a458728a9f6a9690c40b033af65daddd6dbf1c5bbb1b447ef0309e523c126fb",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/103": {
+    "hash": "6b284c1302fafa9513c4c0cc427b5fceef753f0c73e2bcc5d9828e09fe3a3592",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/104": {
+    "hash": "35ac85f86d52cebf5e9a483561f0237608c4fb439b73da6035b959184576af2c",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/105": {
+    "hash": "58fc8ce3424a51727a0dcc2c05c77ba67ec558ac40760b2388fc733ebbbe2317",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/106": {
+    "hash": "8f28372f5a81fe83e59683a668a13491ff9eef3338cbdd7bc4fd2b224f4f6cb9",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/107": {
+    "hash": "1c6f723c1ea8f05a7232d237503afd335cc5a2825922a5c2b164efeb3036af55",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/108": {
+    "hash": "b4e3e347499d411674f6622bae01d5af4effbc98ea93d3a78421ab58415de02f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/109": {
+    "hash": "58e6d398075a0c88d8f6c9e9f825804b944892e494bc656d115e372e03f55dc3",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/110": {
+    "hash": "73777d1ae4c26330481e4ae5ba38fe9583b192b15a602f47d14ac6da8a905de1",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/111": {
+    "hash": "6556baa5b7a3cc81cb69954e20a29cabf2453dfb6058ba7707c7223d6b4adff8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/lueftung/112": {
+    "hash": "94fce17b02814d9d1863c63324b2d0d21ab98ac21ced40fdcc81d322b6522345",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel": {
+    "hash": "b0a98497c9affbd5138fd8fa2efbda8cd6b58cabf89a4ab9e4b6d76f0b58a67d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/1": {
+    "hash": "ba87bc4d5e5ed65a5fb0723a36218b08aacfae9b93e84d4aa30cb7dad8c2ba8d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/10": {
+    "hash": "f9abc59122fa5611649b447c2b771902c3ffc06db72ef99f1de1d42168e1282a",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/11": {
+    "hash": "b500fd6061cd7040cb986861874bcb76c97659f6c0558a837079b1d187e7753f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/12": {
+    "hash": "8d27dbb4002455cdc1ecfbc7a938f4b141478abb96c7b7a9d359870dbbe7098b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/120": {
+    "hash": "efd2a7c93664551b4a47403606f6680f1ef503ad030f9da5cf5c5e03c8c20369",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/121": {
+    "hash": "543ed2f14f4c97137776791df00946f92b2ee52e5b0f0ca1962916e46eb1a167",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/126": {
+    "hash": "04759197c7116daffc1f3e7d165bc809ebd57c31d648f9834fc6eb6eb66a5aef",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/13": {
+    "hash": "840fdd05ea428e9363b437e5f20d1fe060794ea710ae6e23bc690c5330b3aaa8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/14": {
+    "hash": "49f6fa6e49c95d2510ab3a958c9554f69f2922763a6a4affa83a52cb661dfea2",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/15": {
+    "hash": "dee257db4ae148b2b2c5b44d67f64e3cec1aa88ca4c5e5ef94aaf4fc69c3ae0f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/16": {
+    "hash": "7e8b88301ce67370904af3a0583b6125abcda8ff7b59b3080bd9e4c8f1bc3142",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/17": {
+    "hash": "79e8dda607d6cccb1fd30c6daa19ce5517c7528e8851d6cdcb74656f7d9bcba7",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/18": {
+    "hash": "ae098c8b933ccb4c4ff753dd5e469fc89b10e324c4ca264f158a3095c2da855f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/19": {
+    "hash": "258e78d475368e7b1a75db42b8448e1ab94948201c5432062deec9356ffd2d52",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/2": {
+    "hash": "fefb151aed4fa5c2f5f326178eb344229ccda6903dbb0220cbe5231f805c3298",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/20": {
+    "hash": "c0b0d2a2d9a0a5e0a987fa3aa484e07fcda42317aa336730b8bfeae7a8168a31",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/21": {
+    "hash": "66f36a9dbf7e25c9461118c1a067bd64e3a97807bcbe0d5df30e68a50fc65276",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/22": {
+    "hash": "9faaa94e3a58af291c4f758dd52129b12d18f4c26abd7ca7e296d416ede5a332",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/23": {
+    "hash": "cbe3a1cd3127a7055b87e432e997e5ca9cd68c0aa61201e9c91bd4e48fe6ab7c",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/24": {
+    "hash": "826453275fc52904720b4abbfaaa82cc43d7b36aad69a9ae41068db7ab6f1fb4",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/25": {
+    "hash": "d715ca4ae14ef414a39fab986797eb2ed457ca76a64d2d9eb63838c1816a87e8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/26": {
+    "hash": "8b38ba4544b13455cec4068138ae8b0d5008dff082fbf38785e989de1360ad5a",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/27": {
+    "hash": "db777d5b2273c87eb25a45fd71f527708399df77516b045768d2d07705c32422",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/28": {
+    "hash": "70819967773ae76b4ed56bf7f43d49bdc82828eea93a0f5db8140a3003eb4c33",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/29": {
+    "hash": "c013be19aef0c1c4a4be6eb06ed68a1110980e313a280d8fdcb049ad13f7905c",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/3": {
+    "hash": "196db78ecf668df40300b74b16f1fa65dfff023e5e68da43660d327cb383a375",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/30": {
+    "hash": "fe25ab09d4b2848cfb70dc4c5dcf27548da5c04fda3e67515d0c5ccfa2caa34d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/31": {
+    "hash": "38978ab3328104bd8e825850e765b9ad8ac7cbc324dbd77a0e7f4b0874a2bf42",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/32": {
+    "hash": "2421ca75129a60812a1d8ccec32289c17068b53dad5aefef600b01b1f18219d6",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/33": {
+    "hash": "1a08a44cba3f4356db6c701f892e917ae03f37083c824b1e8f9d9a6d84cc72ff",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/34": {
+    "hash": "b55cb025fcfec2158d43d12737a13c96ef92badd9f4fbc021b032acc9b8abf88",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/35": {
+    "hash": "774b688e0be71833234eec2b79711c729bdf1f7fae9a3fc137188a3ac6e6bd47",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/36": {
+    "hash": "bcf9dfaad342e173bd7601c58df045597fd48773ba4fcc7b8a72935dfe11a852",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/37": {
+    "hash": "400a198a3bd5b0bf599166a43917ce8e81e823909277400789ed507c463c098b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/38": {
+    "hash": "ad7d91a6bbe51928104da2d75611fd9449827ec3d52b2a3e5536952e9f134b9d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/39": {
+    "hash": "85a1502ef5533924cfe952454386f4aee8d08a54ff5d3ac3de46923d3780d24d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/4": {
+    "hash": "067834e060d802f6c32d02784a32b21ce1bc76a656def2c721877b5fd863029d",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/40": {
+    "hash": "76731355abf270ca46398621916e8926a47890a434f4a74f776e684d7f90b35f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/41": {
+    "hash": "46c02c774486daa7efa97f3907253ed88a0d480a7e81fffb762e5dd87f17c545",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/42": {
+    "hash": "978ae4d69ea454feba57efc84dadb78e073d785cbb6eab20d81fdd772dcd65a0",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/43": {
+    "hash": "43b07a0cf36a6a854e87c0c1c19ab32d51ec2a27c8b094095c8ff8b99dc1a899",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/44": {
+    "hash": "0e34f20f803c0fc6f180f79fdd0ccc9dfce0c7c7200817f7b1cf835234fc6f63",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/45": {
+    "hash": "5eb43b92bef9249a58bd56cb3a6264cbafc6afb4b8c8333d86b34d4a9484bc97",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/46": {
+    "hash": "598725060a1417a604c73ca51d1739aec6cea74b87a694a4a767148efeca1e45",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/47": {
+    "hash": "a765addbf133dc863b573b0137bcb9e88e0355eabe843bfa255a1b3d19f2c773",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/48": {
+    "hash": "8c63acf33b3b49f916e5b961f29c0b19106df0cfee8221cc638bd2dfd401c395",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/49": {
+    "hash": "fbc81d1774079844e7dbc425a42bf47b9549517fac205bc0c86cda0c5292a9f3",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/5": {
+    "hash": "1d0477ae7495dbe77ebfa3eb989cd8d91ee7229c4e47dfd272c23ba45fdbc7da",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/50": {
+    "hash": "b01b7a83244e5d91901ae0f3eaafdedc8dd7233318f5b1078724894ca7ea20c7",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/51": {
+    "hash": "62b93918a30fd9d964792fb3a202c9f38c6d7ac105973aae529e504744fd92b5",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/52": {
+    "hash": "02078d88b277942396e70297892cb1a0757cabe26254b34e857aba1cfa2d9a83",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/53": {
+    "hash": "b90d6c6e26d5dd5855f242d42d8412c25ed4336d639074cd76c01feb103c3741",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/54": {
+    "hash": "32311c672617662c846c799ba3b8d24f30ccb84bcf9c38156be0da09bada479a",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/55": {
+    "hash": "24c53b09b62df96220e66696bacfe5b486b790469f27a404b040af788a918725",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/6": {
+    "hash": "57182dfeabd0af1bdc018a7260aec67b0f3acc0fcfc601f15409ca9add636571",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/7": {
+    "hash": "b3a2a1c0629c9f02a2507cfc5f952e59b25ee5f2f8506129e768975302ebf6b8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/8": {
+    "hash": "5883595e3b974c1f461f6d57dd3cc5522ab8966d4f9a18295ec29d8eff1bd203",
+    "lastmod": "2026-08-16"
+  },
+  "/products/moebel/9": {
+    "hash": "792c82d18b0d7a1144eac4cbbd2dc414e9ea6f31c77594653901c22d5214ff90",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser": {
+    "hash": "d38575e8eee0f5e4394973368bb36571a2b80367642b00f98c92279bc6e99fd9",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/100": {
+    "hash": "6bb7688553345510712541cb4f1ef6fe0d79bf50f856fd35089c20073d08fd4c",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/101": {
+    "hash": "cbbfa959b88bfba89bc0e2ca335051d5b0db1debad5c7d5a356952dbb2319fd8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/90": {
+    "hash": "88be3ba4d3fba57270e086b16633b04d4ea5a86abdb0f60c8b37f29bd7a789ff",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/91": {
+    "hash": "f5a0469c831923d4907c865f7dbf5f0e9e74f1c98905519b0b03dba006e572f9",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/92": {
+    "hash": "ec89fcfe4e5d1c519a22e8d10ac4799b4202d93afb3c081974f74bc0481c8401",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/93": {
+    "hash": "316b1bc8a8f5aadd553aa869455ff66439524c0704612bba3fda5ddf1ae3d9ed",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/94": {
+    "hash": "0bc95495286d3f088e7f78ffe7c395d0d3a6313313b6a2d9b9fc0ecfa00c2e4b",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/95": {
+    "hash": "c6dc2c991a7edb48c49fa8ceafe47a814879ffd71addce3a0db9e139e6e9ae11",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/96": {
+    "hash": "606f0e1681a166115baacd978642c847d153cac4a64ff10fa78be2c3a87860f8",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/97": {
+    "hash": "071a08b21df70e3613c31b4e44189d03ed2b7c99f1729f89381599bde58e50ba",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/98": {
+    "hash": "71bd4d60ac09aaf022cb6348cf08729378134329ee14b1ba30fdea8a287aa82f",
+    "lastmod": "2026-08-16"
+  },
+  "/products/wasser/99": {
+    "hash": "16b31da6611d4b33779d2f71efbf23d8d1ed05480502e10f54f4650b62aa790e",
+    "lastmod": "2026-08-16"
+  },
+  "/quality": {
+    "hash": "ede930a9c79ce0241b1237050dd3f9db50ea764a3b6d5061b8e2b5758893b21b",
+    "lastmod": "2026-08-16"
+  }
+}
