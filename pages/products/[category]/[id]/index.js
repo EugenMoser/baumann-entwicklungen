@@ -83,6 +83,20 @@ function ProductDetails({
     keywords,
   } = product;
 
+  // Einmal sortieren und überall wiederverwenden. Muss vor den alt-Texten
+  // stehen, die die Artikelnummern mitführen.
+  const sortedArticles = product.articles
+    ? [...product.articles].sort(
+        (a, b) => a.article_prio - b.article_prio,
+      )
+    : [];
+
+  const articleNumbers = sortedArticles
+    .map((a) => a.article_number)
+    .filter(Boolean);
+  const articleNumbersString = articleNumbers.join(", ");
+  const articleNumbersShort = articleNumbers.slice(0, 3).join(", ");
+
   const images = [];
 
   useEffect(() => {
@@ -102,32 +116,39 @@ function ProductDetails({
     return categoryMap[cat] || "";
   };
 
-  const baseAltText = `${name} - ${getCategoryName(
-    category,
-  )} - Baumann Kunststoffspritzgussteile`;
+  // Beschreibt das abgebildete Teil statt der Kategorie. Die Artikelnummer
+  // ist der Begriff, unter dem in der Bildersuche danach gesucht wird.
+  //
+  // description1 nur bei kurzen Werten: Screenreader lesen den alt-Text
+  // vollständig vor, und 9 Produkte haben Beschreibungen von über 60
+  // Zeichen, die den Text auf bis zu 179 Zeichen aufblähen würden.
+  const shortDescription =
+    description1 && description1.length <= 60 ? description1 : "";
 
-  if (image1) {
-    images.push({
-      original: image1,
-      thumbnail: image1,
-      originalAlt: baseAltText,
-    });
-  }
-  if (image2) {
-    images.push({
-      original: image2,
-      thumbnail: image2,
-      originalAlt: `${baseAltText} - Detail`,
-    });
-  }
+  const baseAltText = [
+    name,
+    shortDescription,
+    articleNumbersShort ? `Art.-Nr. ${articleNumbersShort}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
-  if (image3) {
+  const galleryImages = [
+    { path: image1, view: "" },
+    { path: image2, view: "Detailansicht" },
+    { path: image3, view: "weitere Ansicht" },
+  ].filter((entry) => entry.path);
+
+  galleryImages.forEach(({ path, view }) => {
+    const alt = view ? `${baseAltText} – ${view}` : baseAltText;
     images.push({
-      original: image3,
-      thumbnail: image3,
-      originalAlt: `${baseAltText} - Ansicht`,
+      original: path,
+      thumbnail: path,
+      originalAlt: alt,
+      // Ohne thumbnailAlt liefert die Galerie <img> ganz ohne alt aus.
+      thumbnailAlt: alt,
     });
-  }
+  });
 
   function selectedArticleSetter(articleId) {
     const articleObject = product.articles.find(
@@ -145,21 +166,6 @@ function ProductDetails({
 
   const ogImage = image1 ? `${baseUrl}${image1}` : "";
   const currentUrl = `${baseUrl}/products/${category}/${product.product_id}`;
-
-  // Einmal sortieren und überall wiederverwenden. Vorher sortierte die
-  // Artikelnummern-Zeile product.articles in-place; Beschreibungen und
-  // Structured Data weiter unten hingen unbeabsichtigt an diesem Nebeneffekt.
-  const sortedArticles = product.articles
-    ? [...product.articles].sort(
-        (a, b) => a.article_prio - b.article_prio,
-      )
-    : [];
-
-  const articleNumbers = sortedArticles
-    .map((a) => a.article_number)
-    .filter(Boolean);
-  const articleNumbersString = articleNumbers.join(", ");
-  const articleNumbersShort = articleNumbers.slice(0, 3).join(", ");
 
   // SEO-optimierter Titel mit Artikelnummern
   const seoTitle = articleNumbersShort
