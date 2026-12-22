@@ -1,15 +1,14 @@
 /**
- * Pflegt echte lastmod-Daten für die Sitemap.
+ * Maintains truthful lastmod dates for the sitemap.
  *
- * Die Datenbank hat keine Zeitstempel-Spalten, es gibt also keine Quelle
- * für "zuletzt geändert am". Statt bei jedem Build "jetzt" zu melden -
- * was Google dazu bringt, lastmod komplett zu ignorieren - wird pro Seite
- * ein Hash des sichtbaren Textes gespeichert. Das Datum wandert nur dann
- * weiter, wenn sich dieser Hash gegenüber dem letzten Build geändert hat.
+ * The product data carries no timestamps, so there is no source for "last
+ * changed on". Reporting "now" on every build makes Google ignore lastmod
+ * altogether. Instead a hash of each page's main content is stored, and the
+ * date only moves when that hash differs from the previous build.
  *
- * Läuft nach `next build` und vor `next-sitemap`. Der Zustand liegt in
- * sitemap-lastmod.json und gehört ins Repository - ohne die Datei
- * bekommen beim nächsten Build alle Seiten das heutige Datum.
+ * Runs after `next build` and before `next-sitemap`. The state lives in
+ * sitemap-lastmod.json and belongs in the repository - without it every page
+ * gets today's date on the next build.
  */
 
 const crypto = require("crypto");
@@ -43,22 +42,46 @@ function toUrlPath(file) {
 }
 
 /**
- * Hasht den sichtbaren Text der Seite.
+ * Hashes what Google counts as a significant change: title, main text, links
+ * inside <main> and structured data.
  *
- * Bewusst nicht das rohe HTML: Klassennamen und Asset-Hashes ändern sich
- * bei jedem Build der Styles, ohne dass sich für den Leser etwas ändert.
+ * Header, navigation and footer stay out, otherwise one new footer line would
+ * move the date of every page. Raw HTML is not hashed either, because class
+ * names and asset hashes change without any difference for the reader.
  */
-function hashVisibleText(html) {
-  const body = html.slice(html.indexOf("<body"));
-  const text = body
-    .replace(/<script[\s\S]*?<\/script>/g, " ")
-    .replace(/<style[\s\S]*?<\/style>/g, " ")
+function hashMainContent(html, urlPath) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/)?.[1];
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] ?? "";
+  if (main === undefined) {
+    throw new Error(`${urlPath} has no <main> element to hash`);
+  }
+
+  const text = main
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  const links = [...main.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)]
+    .map((match) => match[1])
+    .sort();
+  const structuredData = [
+    ...html.matchAll(
+      /<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+    ),
+  ].map((match) => match[1].trim());
 
-  return crypto.createHash("sha256").update(text).digest("hex");
+  return crypto
+    .createHash("sha256")
+    .update(
+      JSON.stringify([
+        title.replace(/<!--[\s\S]*?-->/g, ""),
+        text,
+        links,
+        structuredData,
+      ]),
+    )
+    .digest("hex");
 }
 
 function main() {
@@ -80,7 +103,10 @@ function main() {
     const urlPath = toUrlPath(file);
     if (IGNORED.has(urlPath)) continue;
 
-    const hash = hashVisibleText(fs.readFileSync(file, "utf8"));
+    const hash = hashMainContent(
+      fs.readFileSync(file, "utf8"),
+      urlPath,
+    );
     const before = previous[urlPath];
 
     if (before && before.hash === hash) {

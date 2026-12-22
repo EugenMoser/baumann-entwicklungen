@@ -15,7 +15,7 @@ import ColorButtons from "../../../../components/ColorButtons";
 import RelatedProducts from "../../../../components/RelatedProducts";
 import ShowSelection from "../../../../components/ShowSelection";
 import { baseUrl } from "../../../../helpers/constants";
-import { getAllProductsFromDB } from "../../../../helpers/db-services";
+import { getAllProducts } from "../../../../helpers/products";
 import {
   formatEnumeration,
   getRelatedProducts,
@@ -24,7 +24,7 @@ import {
 import { strings } from "../../../../helpers/strings";
 
 export async function getStaticPaths() {
-  const products = await getAllProductsFromDB();
+  const products = getAllProducts();
   const paths = products.map((product) => ({
     params: {
       category: product.category,
@@ -36,7 +36,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps(context) {
   const { id, category } = context.params;
-  const products = await getAllProductsFromDB();
+  const products = getAllProducts();
   const filteredProduct = products.filter(
     (product) => product.product_id.toString() === id,
   );

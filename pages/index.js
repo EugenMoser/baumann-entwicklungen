@@ -8,12 +8,12 @@ import Icon from "@mdi/react";
 
 import ProductList from "../components/ProductList";
 import { baseUrl, sections } from "../helpers/constants";
-import { getAllProductsFromDB } from "../helpers/db-services";
+import { getAllProducts } from "../helpers/products";
 import { findProducts } from "../helpers/services";
 import { strings } from "../helpers/strings";
 
 export async function getStaticProps() {
-  const products = await getAllProductsFromDB();
+  const products = getAllProducts();
   return { props: { staticProducts: products } };
 }
 

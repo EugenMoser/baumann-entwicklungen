@@ -1,8 +1,8 @@
 const fs = require("fs");
 const nodePath = require("path");
 
-// Von scripts/update-lastmod.js gepflegt: pro Seite ein Hash des sichtbaren
-// Textes plus das Datum, an dem sich dieser Hash zuletzt geändert hat.
+// Von scripts/update-lastmod.js gepflegt: pro Seite ein Hash des Hauptinhalts
+// (Title, Text und Links in <main>, JSON-LD) plus das Datum, an dem sich dieser Hash zuletzt geändert hat.
 const LASTMOD_FILE = nodePath.join(__dirname, "sitemap-lastmod.json");
 const lastmodByPath = fs.existsSync(LASTMOD_FILE)
   ? JSON.parse(fs.readFileSync(LASTMOD_FILE, "utf8"))
@@ -20,7 +20,7 @@ module.exports = {
   // autoLastmod würde bei jedem Build "jetzt" melden, auch ohne inhaltliche
   // Änderung – Google misstraut lastmod dann und ignoriert es. Die Werte
   // kommen stattdessen aus sitemap-lastmod.json und wandern nur weiter,
-  // wenn sich der sichtbare Text der Seite tatsächlich geändert hat.
+  // wenn sich der Hauptinhalt der Seite tatsächlich geändert hat.
   autoLastmod: false,
   transform: async (config, path) => {
     const lastmod = getLastmod(path);

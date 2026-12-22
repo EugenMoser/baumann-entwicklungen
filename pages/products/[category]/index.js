@@ -5,14 +5,14 @@ import styled from "styled-components";
 
 import ProductList from "../../../components/ProductList";
 import { baseUrl, sections } from "../../../helpers/constants";
-import { getAllProductsFromDB } from "../../../helpers/db-services";
+import { getAllProducts } from "../../../helpers/products";
 import {
   findProducts,
   getProductsByCategory,
 } from "../../../helpers/services";
 
 export async function getStaticPaths() {
-  const products = await getAllProductsFromDB();
+  const products = getAllProducts();
   const paths = products.map((product) => ({
     params: { category: product.category },
   }));
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 
 export async function getStaticProps(context) {
   const { category } = context.params;
-  const products = await getAllProductsFromDB();
+  const products = getAllProducts();
   const filteredProducts = products.filter(
     (product) => product.category === category,
   );

@@ -11,7 +11,7 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 | Framework | Next.js 13 (React 18) |
 | Styling | MUI (Material UI v5), Emotion, Styled Components |
 | Icons | MUI Icons, MDI (Material Design Icons), React Icons |
-| Datenbank | MySQL (mysql2) – nur zur Build-Zeit, siehe Hinweis unten |
+| Produktdaten | `data/products.json` – nur zur Build-Zeit gelesen, siehe unten |
 | Tests | Jest + Testing Library |
 | Deployment | Statischer Export → Apache (IONOS) |
 | Sitemap | next-sitemap + custom Image-Sitemap-Script |
@@ -27,7 +27,7 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 │   ├── quality.js          # Qualitätsseite
 │   ├── imprint.js          # Impressum
 │   ├── privacy.js          # Datenschutz
-│   └── api/                # API-Route (nur `next dev`; im statischen Export nicht enthalten)
+│   └── api/                # API-Route (derzeit ohne Funktion: `output: "export"` sperrt API-Routen)
 ├── components/             # Wiederverwendbare UI-Komponenten
 │   ├── Articles/           # Artikelliste / Produktartikel
 │   ├── ColorButtons/       # Farbauswahl-Buttons
@@ -41,11 +41,11 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 │   ├── Searchbar/          # Suchleiste
 │   ├── ShowSelection/      # Auswahl anzeigen / Anfrage per E-Mail
 │   └── Style/              # Globale Styles, Theme
+├── data/                   # Produktdaten (products.json) und Datentest
 ├── helpers/                # Hilfsfunktionen & Services
 │   ├── constants.js        # Globale Konstanten
-│   ├── db-services.js      # Datenbankabfragen
-│   ├── dbconnection.js     # Datenbankverbindung (mysql2)
 │   ├── hooks.js            # Custom React Hooks
+│   ├── products.js         # Zugriff auf data/products.json
 │   ├── services.js         # Allgemeine Services
 │   └── strings.js          # Textkonstanten / i18n-Strings
 ├── public/                 # Statische Assets (werden direkt ausgeliefert)
@@ -76,24 +76,15 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 npm install
 ```
 
-### Umgebungsvariablen
+### Produktdaten
 
-Für den lokalen Datenbankzugriff wird eine `.env.local` benötigt. Vorlage aus `.env` entnehmen:
+Alle Produkte, Artikel und Farben stehen in `data/products.json`. `getStaticPaths`
+und `getStaticProps` lesen die Datei beim Build über `helpers/products.js` und
+backen das Ergebnis in statisches HTML. Eine Datenbank oder Umgebungsvariablen
+braucht das Projekt nicht.
 
-```bash
-cp .env .env.local
-```
-
-> **Achtung:** Die `.env`-Datei enthält Zugangsdaten und darf **nicht** in das Repository committed werden.
-
-#### Rolle der Datenbank
-
-Die MySQL-Datenbank wird ausschließlich **zur Build-Zeit** gelesen: `getStaticPaths`
-und `getStaticProps` in `pages/products/…` fragen sie ab und backen das Ergebnis in
-statisches HTML. Die auf IONOS ausgelieferte Seite hat **keine** Datenbankverbindung.
-
-Praktische Folge: Ohne erreichbare Datenbank erzeugt `npm run build` keine
-Produktseiten. Vor jedem Deployment muss die DB also laufen.
+`npm run build` startet zuerst die Tests und bricht bei Fehlern ab. `data/products.test.js`
+prüft Pflichtfelder, eindeutige IDs, vorhandene Bilder und überflüssige Leerzeichen.
 
 ### Entwicklungsserver starten
 
@@ -113,18 +104,11 @@ Die App läuft unter `http://localhost:3000`.
 npm run build
 ```
 
-Dieser Befehl führt folgende Schritte aus:
+Dieser Befehl führt zuerst die Tests aus (`prebuild`), danach folgende Schritte:
 1. `next build` – kompiliert die App und erzeugt durch `output: "export"` in
    `next.config.js` direkt den statischen HTML/CSS/JS-Export im Ordner `out/`
 2. `next-sitemap` – generiert `sitemap.xml` und `robots.txt` in `out/`
 3. `node scripts/generate-image-sitemap.js` – erstellt zusätzlich `sitemap-images.xml`
-
-> **Vor jedem Build die Datenbank starten.** Ist sie nicht erreichbar, bricht der
-> Build **nicht** ab, sondern erzeugt einen Export komplett ohne Produktseiten.
-> Nach dem Build daher immer prüfen:
-> ```bash
-> find out/products -mindepth 2 -name '*.html' | wc -l   # muss > 0 sein
-> ```
 
 ### Deployment
 

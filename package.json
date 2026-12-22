@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "jest",
     "build": "next build && node scripts/update-lastmod.js && next-sitemap && node scripts/generate-image-sitemap.js",
     "start": "next start",
     "lint": "next lint",
@@ -19,7 +20,6 @@
     "@mui/icons-material": "^5.18.0",
     "@mui/joy": "^5.0.0-alpha.80",
     "@mui/material": "^5.18.0",
-    "mysql2": "^3.23.3",
     "next": "13.5.11",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -30,7 +30,6 @@
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.4.3",
-    "dotenv": "^17.4.2",
     "eslint": "8.27.0",
     "eslint-config-next": "13.5.11",
     "eslint-config-prettier": "^10.1.8",
