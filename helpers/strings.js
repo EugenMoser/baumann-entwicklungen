@@ -75,9 +75,6 @@ const strings = {
   articleNumbersOne: "Erhältlich unter der Artikelnummer",
   articleNumbersMany: "Erhältlich unter den Artikelnummern",
 
-  //Related products
-  relatedProductsHeadline: "Ähnliche Produkte",
-
   chooseProductAndColor: " Bitte Produkt-Variante und Farbe auswählen.",
 };
 

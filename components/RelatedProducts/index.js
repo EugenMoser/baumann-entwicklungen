@@ -1,6 +1,5 @@
 import styled from "styled-components";
 
-import { strings } from "../../helpers/strings";
 import Product from "../Product";
 
 /**
@@ -9,12 +8,12 @@ import Product from "../Product";
  * Reuses the Product card so the markup, alt texts and link titles stay
  * identical to the category listing.
  */
-export default function RelatedProducts({ products }) {
+export default function RelatedProducts({ products, headline }) {
   if (!products?.length) return null;
 
   return (
     <StyledSection>
-      <StyledHeadline>{strings.relatedProductsHeadline}</StyledHeadline>
+      <StyledHeadline>{headline}</StyledHeadline>
       <StyledList>
         {products.map((product) => (
           <StyledListItem key={product.product_id}>

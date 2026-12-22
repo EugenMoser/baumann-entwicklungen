@@ -40,6 +40,10 @@ test.each(products.map((product) => [label(product), product]))(
     expect(product.colors.length).toBeGreaterThan(0);
     product.articles.forEach((article) => {
       expect(article.article_number).toEqual(nonEmptyText);
+      // Without it the variant select and the enquiry link would be missing.
+      if (product.articles.length > 1) {
+        expect(article.article_description).toEqual(nonEmptyText);
+      }
       expect(article.product_id).toBe(product.product_id);
     });
   },

@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 import styled from "styled-components";
 
 import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
@@ -9,22 +7,12 @@ import { strings } from "../../helpers/strings";
 import Article from "./Article";
 
 export default function Articles({ articles, selectedArticleSetter }) {
-  const [isArticleDescriptionAvailable, setIsArticleDescriptionAvailable] =
-    useState(true);
-
-  useEffect(() => {
-    if (articles.length === 1) {
-      selectedArticleSetter(articles[0].article_id);
-    }
-  }, [articles, selectedArticleSetter]);
+  // Without descriptions there is nothing to choose from.
+  if (articles.some((article) => !article.article_description)) return null;
 
   function handleOnChange(event, value) {
     // value is the selected option's value (article_id)
     selectedArticleSetter(value);
-  }
-
-  function hideArticleDescription() {
-    setIsArticleDescriptionAvailable(false);
   }
 
   const sortedArticles = [...articles].sort(
@@ -32,9 +20,7 @@ export default function Articles({ articles, selectedArticleSetter }) {
   );
 
   return (
-    <StyledArticleSection
-      isArticleDescriptionAvailable={isArticleDescriptionAvailable}
-    >
+    <StyledArticleSection>
       <StyledLabel htmlFor="article">
         {strings.articleVariantLabel}
       </StyledLabel>
@@ -61,7 +47,6 @@ export default function Articles({ articles, selectedArticleSetter }) {
           <Article
             article={article}
             key={article.article_id}
-            isArticleDescriptionAvailableSetter={hideArticleDescription}
           />
         ))}
       </StyledSelect>
@@ -71,9 +56,6 @@ export default function Articles({ articles, selectedArticleSetter }) {
 
 const StyledArticleSection = styled.section`
   display: flex;
-  display: ${(props) =>
-    props.isArticleDescriptionAvailable === false && "none"};
-
   flex-direction: column;
   padding-bottom: 1.75rem;
   border-bottom: 1px solid var(--font-color-varant);

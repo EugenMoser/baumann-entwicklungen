@@ -9,8 +9,8 @@ export default function Product({
   setSearchInputText,
   isFirst,
   // Auf der Kategorieseite steht keine Überschrift über der Liste, dort
-  // ist die Karte selbst die zweite Ebene. Unter "Ähnliche Produkte"
-  // (h2) auf der Detailseite gehört sie eine Ebene tiefer.
+  // ist die Karte selbst die zweite Ebene. Unter "Weitere …" (h2) auf
+  // der Detailseite gehört sie eine Ebene tiefer.
   headingLevel: Heading = "h3",
 }) {
   const seoAltText = [

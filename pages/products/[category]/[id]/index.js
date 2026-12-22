@@ -14,8 +14,12 @@ import Articles from "../../../../components/Articles";
 import ColorButtons from "../../../../components/ColorButtons";
 import RelatedProducts from "../../../../components/RelatedProducts";
 import ShowSelection from "../../../../components/ShowSelection";
-import { baseUrl } from "../../../../helpers/constants";
+import { baseUrl, sections } from "../../../../helpers/constants";
 import { getAllProducts } from "../../../../helpers/products";
+import {
+  buildProductDescription,
+  buildProductTitle,
+} from "../../../../helpers/seo";
 import {
   formatEnumeration,
   getRelatedProducts,
@@ -37,39 +41,78 @@ export async function getStaticPaths() {
 export async function getStaticProps(context) {
   const { id, category } = context.params;
   const products = getAllProducts();
-  const filteredProduct = products.filter(
+  const storedProduct = products.find(
     (product) => product.product_id.toString() === id,
   );
 
   // Computed here rather than in the component: only the teaser fields of
   // the related products ship to the browser, not all 126 records.
-  const relatedProducts = getRelatedProducts(
-    products,
-    filteredProduct[0],
-  ).map(toProductTeaser);
+  const relatedProducts = getRelatedProducts(products, storedProduct).map(
+    toProductTeaser,
+  );
+
+  const seoInput = {
+    name: storedProduct.product_name,
+    description1: storedProduct.product_description1,
+    articleNumbers: getArticleNumbers(storedProduct),
+    material: storedProduct.product_material,
+    isDuplicateName: products.some(
+      (product) =>
+        product !== storedProduct &&
+        product.product_name === storedProduct.product_name,
+    ),
+  };
+
+  // Internal search terms, not needed in the browser.
+  const { keywords, metadata, ...product } = storedProduct;
 
   return {
     props: {
-      staticProduct: filteredProduct,
+      product,
       category,
       relatedProducts,
+      seoTitle: buildProductTitle(seoInput),
+      seoDescription: buildProductDescription(seoInput),
     },
   };
 }
 
+function getArticleNumbers(product) {
+  return [...product.articles]
+    .sort((a, b) => a.article_prio - b.article_prio)
+    .map((article) => article.article_number);
+}
+
+/**
+ * Next.js keeps the component mounted when a related product is opened. The
+ * key resets the selection, otherwise the colour of the previous product would
+ * end up in the article number and in the enquiry mail.
+ */
+export default function ProductPage(props) {
+  return (
+    <ProductDetails
+      key={props.product.product_id}
+      {...props}
+    />
+  );
+}
+
 function ProductDetails({
-  staticProduct,
+  product,
   category,
   relatedProducts,
+  seoTitle,
+  seoDescription,
   searchInputText,
 }) {
-  const product = staticProduct[0];
-
   const router = useRouter();
 
-  const selectFirstColor = product?.colors[0];
-  const [selectedArticle, setSelectedArticle] = useState(undefined);
-  const [selectedColor, setSelectedColor] = useState(selectFirstColor);
+  // With a single article there is nothing to choose. Selecting it right away
+  // puts packaging units and the enquiry link into the static HTML.
+  const [selectedArticle, setSelectedArticle] = useState(
+    product.articles.length === 1 ? product.articles[0] : undefined,
+  );
+  const [selectedColor, setSelectedColor] = useState(product.colors[0]);
   const {
     product_name: name,
     product_description1: description1,
@@ -80,21 +123,10 @@ function ProductDetails({
     product_imagepath_big1: image1,
     product_imagepath_big2: image2,
     product_imagepath_big3: image3,
-    keywords,
   } = product;
 
-  // Einmal sortieren und überall wiederverwenden. Muss vor den alt-Texten
-  // stehen, die die Artikelnummern mitführen.
-  const sortedArticles = product.articles
-    ? [...product.articles].sort(
-        (a, b) => a.article_prio - b.article_prio,
-      )
-    : [];
-
-  const articleNumbers = sortedArticles
-    .map((a) => a.article_number)
-    .filter(Boolean);
-  const articleNumbersString = articleNumbers.join(", ");
+  const section = sections.find((entry) => entry.category === category);
+  const articleNumbers = getArticleNumbers(product);
   const articleNumbersShort = articleNumbers.slice(0, 3).join(", ");
 
   const images = [];
@@ -104,17 +136,6 @@ function ProductDetails({
       router.push(`/products/${category}`);
     }
   }, [searchInputText, category, router]);
-
-  const getCategoryName = (cat) => {
-    const categoryMap = {
-      moebel: "Möbelbereich",
-      halterung: "Halterungsbereich",
-      wasser: "Wasserbereich",
-      lueftung: "Lüftungsbereich",
-      elektro: "Elektrobereich",
-    };
-    return categoryMap[cat] || "";
-  };
 
   // Beschreibt das abgebildete Teil statt der Kategorie. Die Artikelnummer
   // ist der Begriff, unter dem in der Bildersuche danach gesucht wird.
@@ -164,36 +185,8 @@ function ProductDetails({
     router.push(`/products/${category}`);
   }
 
-  const ogImage = image1 ? `${baseUrl}${image1}` : "";
+  const ogImage = image1 ? `${baseUrl}${encodeURI(image1)}` : "";
   const currentUrl = `${baseUrl}/products/${category}/${product.product_id}`;
-
-  // SEO-optimierter Titel mit Artikelnummern
-  const seoTitle = articleNumbersShort
-    ? `${name} | Art.-Nr. ${articleNumbersShort} | Baumann Spritzgussteile`
-    : `${name} | Baumann Spritzgussteile`;
-
-  // SEO-optimierte Beschreibung mit Artikelnummern und Material
-  const seoDescription = [
-    name,
-    description1,
-    articleNumbersString ? `Artikelnummern: ${articleNumbersString}` : "",
-    material ? `Material: ${material}` : "",
-    "Baumann Entwicklungen - Kunststoffspritzgussteile",
-  ]
-    .filter(Boolean)
-    .join(" | ")
-    .slice(0, 320);
-
-  // Keywords mit Artikelnummern erweitern
-  const seoKeywords = [
-    keywords,
-    ...articleNumbers,
-    name,
-    material,
-    getCategoryName(category),
-  ]
-    .filter(Boolean)
-    .join(", ");
 
   // Breadcrumb-Daten
   const breadcrumbData = {
@@ -209,7 +202,7 @@ function ProductDetails({
       {
         "@type": "ListItem",
         position: 2,
-        name: getCategoryName(category),
+        name: section.name,
         item: `${baseUrl}/products/${category}`,
       },
       {
@@ -221,71 +214,6 @@ function ProductDetails({
     ],
   };
 
-  // Artikel-Beschreibungen für strukturierte Daten
-  const articleDescriptions = sortedArticles
-    .filter((a) => a.article_number && a.article_description)
-    .map((a) => `${a.article_number}: ${a.article_description}`)
-    .join(". ");
-
-  const fullDescription = [description1, articleDescriptions]
-    .filter(Boolean)
-    .join(". ");
-
-  // Structured Data: Jeder Artikel als eigenes Angebot mit SKU
-  const offers = sortedArticles
-    .filter((a) => a.article_number)
-    .map((article) => ({
-      "@type": "Offer",
-      sku: article.article_number,
-      name: article.article_description || article.article_name || name,
-      availability: "https://schema.org/InStock",
-      url: currentUrl,
-      seller: {
-        "@type": "Organization",
-        name: "Tilo Baumann Spritzgussteile e.K.",
-      },
-    }));
-
-  const productStructuredData = {
-    "@context": "https://schema.org/",
-    "@type": "Product",
-    name: name,
-    image: [image1, image2, image3]
-      .filter(Boolean)
-      .map((img) => `${baseUrl}${img}`),
-    description: fullDescription,
-    sku: articleNumbers[0] || product.product_id.toString(),
-    mpn: articleNumbers[0] || product.product_id.toString(),
-    brand: {
-      "@type": "Brand",
-      name: "Baumann Entwicklungen",
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: "Tilo Baumann Spritzgussteile e.K.",
-      url: baseUrl,
-    },
-    material: material,
-    category: getCategoryName(category),
-    url: currentUrl,
-    offers:
-      offers.length > 1
-        ? {
-            "@type": "AggregateOffer",
-            offerCount: offers.length,
-            availability: "https://schema.org/InStock",
-            url: currentUrl,
-            seller: {
-              "@type": "Organization",
-              name: "Tilo Baumann Spritzgussteile e.K.",
-            },
-            offers: offers,
-          }
-        : offers.length === 1
-        ? offers[0]
-        : undefined,
-  };
-
   return (
     <>
       <Head>
@@ -293,10 +221,6 @@ function ProductDetails({
         <meta
           name="description"
           content={seoDescription}
-        />
-        <meta
-          name="keywords"
-          content={seoKeywords}
         />
         <link
           rel="canonical"
@@ -326,7 +250,7 @@ function ProductDetails({
         />
         <meta
           property="og:site_name"
-          content="Baumann Entwicklungen"
+          content={strings.brandName}
         />
         {ogImage && (
           <meta
@@ -343,24 +267,20 @@ function ProductDetails({
 
         {/* Twitter */}
         <meta
-          property="twitter:card"
+          name="twitter:card"
           content="summary_large_image"
         />
         <meta
-          property="twitter:url"
-          content={currentUrl}
-        />
-        <meta
-          property="twitter:title"
+          name="twitter:title"
           content={seoTitle}
         />
         <meta
-          property="twitter:description"
+          name="twitter:description"
           content={seoDescription}
         />
         {ogImage && (
           <meta
-            property="twitter:image"
+            name="twitter:image"
             content={ogImage}
           />
         )}
@@ -370,14 +290,6 @@ function ProductDetails({
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(breadcrumbData),
-          }}
-        />
-
-        {/* Product Structured Data with article numbers */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(productStructuredData),
           }}
         />
       </Head>
@@ -424,20 +336,15 @@ function ProductDetails({
         </ProductWrapper>
 
         <ArticleWrapper>
-          {product.articles && (
-            <Articles
-              articles={product.articles}
-              selectedArticleSetter={selectedArticleSetter}
-            />
-          )}
-
-          {product.colors && (
-            <ColorButtons
-              colors={product.colors}
-              selectedColor={selectedColor}
-              selectedColorSetter={selectedColorSetter}
-            />
-          )}
+          <Articles
+            articles={product.articles}
+            selectedArticleSetter={selectedArticleSetter}
+          />
+          <ColorButtons
+            colors={product.colors}
+            selectedColor={selectedColor}
+            selectedColorSetter={selectedColorSetter}
+          />
           <ShowSelection
             selectedArticle={selectedArticle}
             selectedColor={selectedColor}
@@ -445,12 +352,13 @@ function ProductDetails({
         </ArticleWrapper>
       </Wrapper>
 
-      <RelatedProducts products={relatedProducts} />
+      <RelatedProducts
+        products={relatedProducts}
+        headline={`Weitere ${section.headline}`}
+      />
     </>
   );
 }
-
-export default ProductDetails;
 
 const Wrapper = styled.div`
   display: flex;
