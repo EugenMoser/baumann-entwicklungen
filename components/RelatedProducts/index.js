@@ -31,19 +31,24 @@ const StyledSection = styled.section`
 `;
 
 const StyledHeadline = styled.h2`
-  font-size: 1.5rem;
-  margin: 0 0 1rem;
-
-  @media (max-width: 780px) {
-    font-size: 1.25rem;
-  }
+  font-size: 1.25rem;
+  margin: 0 0 0.75rem;
 `;
 
 const StyledList = styled.ul`
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  gap: 0.75rem;
+
+  /* Same card as in the category listing, but smaller at every width. */
+  --product-image-size: 56px;
+  --large-product-headline: 1rem;
+  --medium-product-headline: 1rem;
+  --small-product-headline: 1rem;
+  --large-product-description: 0.875rem;
+  --medium-product-description: 0.875rem;
+  --small-product-description: 0.8rem;
 
   @media (max-width: 780px) {
     grid-template-columns: 1fr;
@@ -51,17 +56,22 @@ const StyledList = styled.ul`
 `;
 
 const StyledListItem = styled.li`
-  height: 125px;
+  /* min-height with grid: long texts make the card grow, not overflow. */
+  display: grid;
+  min-height: 76px;
   background-color: var(--background-category-color);
   border-radius: 5px;
   cursor: pointer;
 
+  h3 {
+    padding-top: 0.375rem;
+  }
+  p {
+    padding-bottom: 0.375rem;
+  }
+
   &:hover,
   &:focus {
     background-color: var(--background-category-hover-color);
-  }
-
-  @media (max-width: 1400px) {
-    height: 100px;
   }
 `;

@@ -132,13 +132,16 @@ const ImageWrapper = styled.div`
   margin-left: 1rem;
   width: 100px;
   height: 100px;
+  /* A list can set --product-image-size to show smaller cards. */
+  max-width: var(--product-image-size, 100px);
+  max-height: var(--product-image-size, 100px);
   @media (max-width: 1400px) {
-    max-width: 80px;
-    max-height: 80px;
+    max-width: var(--product-image-size, 80px);
+    max-height: var(--product-image-size, 80px);
   }
   @media (max-width: 650px) {
-    max-width: 60px;
-    max-height: 60px;
+    max-width: var(--product-image-size, 60px);
+    max-height: var(--product-image-size, 60px);
   }
 `;
 
