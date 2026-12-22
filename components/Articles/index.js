@@ -72,9 +72,12 @@ const StyledSpan = styled.span`
   color: var(--font-color-varant);
 `;
 
+/* && outranks the MUI defaults, whose styles come later in the document. */
 const StyledSelect = styled(Select)`
-  width: 100%;
-  height: 2rem;
-  padding: 0 0.5rem;
-  font-size: 1rem;
+  && {
+    width: 100%;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
 `;

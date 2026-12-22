@@ -3,6 +3,7 @@ import "react-image-gallery/styles/css/image-gallery.css";
 import { useEffect, useState } from "react";
 
 import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import ImageGallery from "react-image-gallery";
 import styled from "styled-components";
@@ -181,9 +182,6 @@ function ProductDetails({
   function selectedColorSetter(color) {
     setSelectedColor(color);
   }
-  function goBack() {
-    router.push(`/products/${category}`);
-  }
 
   const ogImage = image1 ? `${baseUrl}${encodeURI(image1)}` : "";
   const currentUrl = `${baseUrl}/products/${category}/${product.product_id}`;
@@ -296,13 +294,13 @@ function ProductDetails({
 
       <StyledHeadlineWrapper>
         <StyledH1>{name}</StyledH1>
-        <StyledBackButton onClick={goBack}>
+        <StyledBackLink href={`/products/${category}`}>
           <Icon
             path={mdiChevronLeft}
             size={1}
           />
           {strings.backButton}
-        </StyledBackButton>
+        </StyledBackLink>
       </StyledHeadlineWrapper>
       <Description1>{description1}</Description1>
       {articleNumbers.length > 0 && (
@@ -390,17 +388,12 @@ const StyledH1 = styled.h1`
   }
 `;
 
-const StyledBackButton = styled.button`
+const StyledBackLink = styled(Link)`
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border: none;
-  background-color: transparent;
-  /* border: 1px solid var(--background-showSelection-border); */
-  border-radius: 4px;
-
-  cursor: pointer;
-  font-size: 1rem;
+  color: var(--font-color);
+  text-decoration: none;
 
   &:hover,
   &:focus {

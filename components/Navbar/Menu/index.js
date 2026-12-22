@@ -1,7 +1,7 @@
 import Link from "next/link";
 import styled, { css } from "styled-components";
 
-function Menu({ sections, path }) {
+function Menu({ sections, activeCategory }) {
   return (
     <StyledList>
       {sections.map((section, index) => {
@@ -9,9 +9,7 @@ function Menu({ sections, path }) {
           <li key={index}>
             <StyledLink
               variant={
-                path.startsWith(`/products/${section.category}`)
-                  ? "active"
-                  : "inactive"
+                section.category === activeCategory ? "active" : "inactive"
               }
               href={`/products/${section.category}`}
             >

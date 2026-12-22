@@ -1,7 +1,8 @@
 import Image from "next/image";
-import { useRouter } from "next/router";
+import Link from "next/link";
 import styled from "styled-components";
 
+import { strings } from "../../helpers/strings";
 import ContactModal from "../ContactModal";
 import Searchbar from "../Searchbar";
 
@@ -11,25 +12,21 @@ function Header({
   setSearchInputText,
   searchInputText,
 }) {
-  const router = useRouter();
-
-  function navHome() {
-    router.push("/");
-    setSearchInputText("");
-  }
-
   return (
     <StyledHeader>
-      <LogoWrapper onClick={navHome}>
+      <LogoLink
+        href="/"
+        onClick={() => setSearchInputText("")}
+      >
         <StyledLogo
-          alt="Logo-Baumann-Entwicklungen"
+          alt={strings.brandName}
           src="/images/baumann_logo_optimiert.png"
           width={2004}
           height={397}
           sizes="(max-width: 550px) 300px, (max-width: 1200px) 30vw, 500px"
           priority={true}
         />
-      </LogoWrapper>
+      </LogoLink>
 
       <MobileContainer>
         <Searchbar
@@ -64,11 +61,11 @@ const StyledHeader = styled.header`
   }
 `;
 
-const LogoWrapper = styled.div`
+const LogoLink = styled(Link)`
+  display: block;
   width: 30vw;
   max-width: 500px;
   min-width: 300px;
-  cursor: pointer;
 `;
 const StyledLogo = styled(Image)`
   width: 100%;

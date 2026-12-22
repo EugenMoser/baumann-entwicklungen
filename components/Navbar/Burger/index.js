@@ -1,41 +1,32 @@
-import * as React from "react";
-
-import { useRouter } from "next/router";
+import Link from "next/link";
 import styled, { css } from "styled-components";
 
 import { mdiMenu } from "@mdi/js";
 import Icon from "@mdi/react";
 import { Dropdown, Menu, MenuButton, MenuItem } from "@mui/joy";
 
-function BurgerMenu({ sections, path }) {
-  const router = useRouter();
+function BurgerMenu({ sections, activeCategory }) {
+  const isActive = (section) => section.category === activeCategory;
+
   return (
     <>
-      <h2>
-        {sections.map(
-          (section) => path.includes(section.category) && section.name,
-        )}
-      </h2>
+      {/* Not a heading: it would come before the H1 on every page. */}
+      <StyledCategoryName>{sections.find(isActive)?.name}</StyledCategoryName>
       <StyledDropdown>
-        <StyledMenuButton>
+        <StyledMenuButton aria-label="Navigation öffnen">
           <Icon
             path={mdiMenu}
             size={2}
           />
         </StyledMenuButton>
-        <Menu>
+        <StyledMenu>
           {sections.map((section, index) => {
             return (
               <StyledMenuItem
                 key={index}
-                onClick={() =>
-                  router.push(`/products/${section.category}`)
-                }
-                variant={
-                  path.startsWith(`/products/${section.category}`)
-                    ? "active"
-                    : "inactive"
-                }
+                component={Link}
+                href={`/products/${section.category}`}
+                variant={isActive(section) ? "active" : "inactive"}
               >
                 <Icon
                   path={section.icon}
@@ -45,35 +36,55 @@ function BurgerMenu({ sections, path }) {
               </StyledMenuItem>
             );
           })}
-        </Menu>
+        </StyledMenu>
       </StyledDropdown>
     </>
   );
 }
 export default BurgerMenu;
 
+const StyledCategoryName = styled.p`
+  font-size: 1.5em;
+  font-weight: bold;
+`;
+
 const StyledDropdown = styled(Dropdown)`
   display: flex;
   justify-content: right;
 `;
 
+/* && outranks the MUI defaults, whose styles come later in the document. */
 const StyledMenuButton = styled(MenuButton)`
-  border: none;
-  &:hover,
-  &:focus {
+  && {
+    border: none;
+  }
+  &&:hover,
+  &&:focus {
     background-color: var(--background-category-hover-color);
   }
 `;
 
+/* The open menu sits outside the navigation, so it needs its own media query. */
+const StyledMenu = styled(Menu)`
+  @media (min-width: 768px) {
+    && {
+      display: none;
+    }
+  }
+`;
+
 const StyledMenuItem = styled(MenuItem)`
-  font-size: 1.5rem;
-  &:hover,
-  &:focus {
+  && {
+    color: inherit;
+    font-size: 1.5rem;
+    ${({ variant }) =>
+      variant === "active" &&
+      css`
+        color: var(--font-color-hover);
+      `}
+  }
+  &&:hover,
+  &&:focus {
     background-color: var(--background-category-hover-color);
   }
-  ${({ variant }) =>
-    variant === "active" &&
-    css`
-      color: var(--font-color-hover);
-    `}
 `;
