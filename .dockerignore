@@ -1,0 +1,7 @@
+.claude
+.env*
+.git
+.next
+.playwright-mcp
+node_modules
+out

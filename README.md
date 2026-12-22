@@ -119,6 +119,10 @@ Den Inhalt des `out/`-Verzeichnisses per FTP/SFTP auf den IONOS-Webspace hochlad
 
 Nach dem Upload `npm run indexnow` ausführen. Das Skript meldet die Seiten mit dem neuesten Änderungsdatum an Bing und andere IndexNow-Suchmaschinen (Google nimmt nicht teil). Lagen mehrere Builds zwischen zwei Uploads, das Datum des letzten Uploads angeben: `npm run indexnow -- 2026-12-22`. `sitemap-lastmod.json` aus dem Build committen, der live gegangen ist.
 
+### Vorschau für den Kunden (Coolify)
+
+`preview/Dockerfile` baut die Website und liefert sie mit nginx aus. In Coolify: Build Pack **Dockerfile**, Base Directory `/`, Dockerfile Location `/preview/Dockerfile`, Port `80`. Die Vorschau sendet `X-Robots-Tag: noindex`, damit sie nicht bei Google erscheint. Die `.htaccess` wirkt dort nicht, Weiterleitungen alter Adressen gibt es also nur live.
+
 ---
 
 ## Apache-Konfiguration (.htaccess)
