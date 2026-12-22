@@ -1,9 +1,16 @@
 import Link from "next/link";
 import styled from "styled-components";
 
+import PageHead from "../components/PageHead";
+
 function Quality() {
   return (
     <>
+      <PageHead
+        title="Qualitäts- und Umweltpolitik nach ISO 9001 und ISO 14001"
+        description="Qualitäts- und Umweltpolitik der Tilo Baumann Spritzgussteile e.K. mit Zertifikaten nach ISO 9001 und ISO 14001 zum Download."
+        path="/quality"
+      />
       <StyledH1>Qualitäts- und Umweltpolitik</StyledH1>
       <p>
         Qualität und Umweltschutz sind für uns mehr als Normanforderungen,
@@ -20,47 +27,52 @@ function Quality() {
       </p>
       <StyledCertificateWrapper>
         <StyledSingleCertificateWrapper>
-          <StyledH2>Zertifikate ISO_9001</StyledH2>
+          <StyledH2>Zertifikat ISO 9001</StyledH2>
           <StyledCertificateLink>
             <StyledImage
-              src="certificates/ISO_9001_DE.png"
-              alt="Qualität und Umweltpolitik Zertifikat ISO 9001"
+              src="/certificates/iso-9001-vorschau.png"
+              alt="Zertifikat ISO 9001 der Tilo Baumann Spritzgussteile e.K."
+              width={100}
+              height={100}
             />
             <StyledLinkWrapper>
               <Link
-                href="certificates/Tilo Baumann ISO 9001 DE neu.pdf"
+                href="/certificates/Tilo Baumann ISO 9001 DE neu.pdf"
                 target="_blank"
               >
-                Download: Zertifikate ISO_9001 Deutsche Version
+                Download: Zertifikat ISO 9001, deutsche Version
               </Link>
               <Link
-                href="certificates/Tilo Baumann ISO 9001 EN.pdf"
+                href="/certificates/Tilo Baumann ISO 9001 EN.pdf"
                 target="_blank"
               >
-                Download: Zertifikate ISO_9001 Englische Version
+                Download: Zertifikat ISO 9001, englische Version
               </Link>
             </StyledLinkWrapper>
           </StyledCertificateLink>
         </StyledSingleCertificateWrapper>
         <StyledSingleCertificateWrapper>
-          <StyledH2>Zertifikate ISO_14001</StyledH2>
+          <StyledH2>Zertifikat ISO 14001</StyledH2>
           <StyledCertificateLink>
             <StyledImage
-              src="certificates/ISO_14001_DE.png"
-              alt="Qualität und Umweltpolitik Zertifikat ISO 14001"
+              src="/certificates/iso-14001-vorschau.png"
+              alt="Zertifikat ISO 14001 der Tilo Baumann Spritzgussteile e.K."
+              width={100}
+              height={100}
+              loading="lazy"
             />
             <StyledLinkWrapper>
               <Link
-                href="certificates/Tilo Baumann ISO 14001 DE neu.pdf"
+                href="/certificates/Tilo Baumann ISO 14001 DE neu.pdf"
                 target="_blank"
               >
-                Download: Zertifikate ISO_14001 Deutsche Version
+                Download: Zertifikat ISO 14001, deutsche Version
               </Link>
               <Link
-                href="certificates/Tilo Baumann ISO 14001 EN.pdf"
+                href="/certificates/Tilo Baumann ISO 14001 EN.pdf"
                 target="_blank"
               >
-                Download: Zertifikate ISO_14001 Englische Version
+                Download: Zertifikat ISO 14001, englische Version
               </Link>
             </StyledLinkWrapper>
           </StyledCertificateLink>

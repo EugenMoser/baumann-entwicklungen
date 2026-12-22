@@ -7,6 +7,10 @@ DirectoryIndex index.html
 
 # 404-Seite des Next.js-Exports statt IONOS-Standardseite ausliefern
 ErrorDocument 404 /404.html
+# Directories without a page would otherwise show the parking page of IONOS.
+ErrorDocument 403 /404.html
+
+AddDefaultCharset UTF-8
 
 # Verhindert, dass Apache automatisch einen Trailing Slash an Verzeichnisse anhängt.
 # Ohne dies: /products/elektro → mod_dir leitet auf /products/elektro/ → Regel 5
@@ -18,10 +22,139 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # --- macOS metadata from manual uploads ---
+  RewriteRule (^|/)\.DS_Store$ - [R=404,L]
+
+  # --- German aliases and the directory without a page of its own ---
+  RewriteRule ^impressum/?$ https://www.baumann-entwicklungen.de/imprint [R=301,L,NC]
+  RewriteRule ^kontakt/?$ https://www.baumann-entwicklungen.de/imprint [R=301,L,NC]
+  RewriteRule ^datenschutz/?$ https://www.baumann-entwicklungen.de/privacy [R=301,L,NC]
+  RewriteRule ^qualitaet/?$ https://www.baumann-entwicklungen.de/quality [R=301,L,NC]
+  RewriteRule ^products/?$ https://www.baumann-entwicklungen.de/ [R=301,L]
+
+  # --- URLs of the previous website ---
+  # Forums and directories still link to them. Matched by article number, or by
+  # product name where the old number no longer exists. Absolute targets, so that
+  # http and non-www requests need a single redirect, too.
+  RewriteRule ^Elektro/Auswahl_Elktro\.html$ https://www.baumann-entwicklungen.de/products/elektro [R=301,L]
+  RewriteRule ^Elektro/E_Abdeck6095-Abdeckung-Kabelanschluss\.html$ https://www.baumann-entwicklungen.de/products/elektro/118 [R=301,L]
+  RewriteRule ^Elektro/E_Abdeck6300-Abdeckdosen\.html$ https://www.baumann-entwicklungen.de/products/elektro/119 [R=301,L]
+  RewriteRule ^Elektro/E_Halter6358-Halter-Hella\.html$ https://www.baumann-entwicklungen.de/products/elektro/113 [R=301,L]
+  RewriteRule ^Elektro/E_Platine6025-Platinengehaeuse\.html$ https://www.baumann-entwicklungen.de/products/elektro/116 [R=301,L]
+  RewriteRule ^Elektro/E_Platine6231-Platinengehaeuse\.html$ https://www.baumann-entwicklungen.de/products/elektro/115 [R=301,L]
+  RewriteRule ^Elektro/E_Schutz6305-Schutzabdeckung\.html$ https://www.baumann-entwicklungen.de/products/elektro/117 [R=301,L]
+
+  RewriteRule ^Halterung/Auswahl_Halter\.html$ https://www.baumann-entwicklungen.de/products/halterung [R=301,L]
+  RewriteRule ^Halterung/H_Befestigung6130-Befestigungsstopfen\.html$ https://www.baumann-entwicklungen.de/products/halterung/82 [R=301,L]
+  RewriteRule ^Halterung/H_Blenden6278-Blendenhalter\.html$ https://www.baumann-entwicklungen.de/products/halterung/78 [R=301,L]
+  RewriteRule ^Halterung/H_Bodenheber.*6410.*\.html$ https://www.baumann-entwicklungen.de/products/halterung/57 [R=301,L]
+  RewriteRule ^Halterung/H_Buechse6332-Wassertankbefestigung\.html$ https://www.baumann-entwicklungen.de/products/halterung/87 [R=301,L]
+  RewriteRule ^Halterung/H_Buegelschelle6098-Buegelschelle\.html$ https://www.baumann-entwicklungen.de/products/halterung/69 [R=301,L]
+  RewriteRule ^Halterung/H_Cliprohr2657-Cliprohrschelle\.html$ https://www.baumann-entwicklungen.de/products/halterung/64 [R=301,L]
+  RewriteRule ^Halterung/H_Distanz426-Distanzscheibe\.html$ https://www.baumann-entwicklungen.de/products/moebel/53 [R=301,L]
+  RewriteRule ^Halterung/H_Doppell6123-Doppelschelle\.html$ https://www.baumann-entwicklungen.de/products/halterung/67 [R=301,L]
+  RewriteRule ^Halterung/H_Doppelschlauchhalter6324-Doppelschlauchhalter\.html$ https://www.baumann-entwicklungen.de/products/halterung/72 [R=301,L]
+  RewriteRule ^Halterung/H_Einfachsch6392-Einfachschelle\.html$ https://www.baumann-entwicklungen.de/products/halterung/68 [R=301,L]
+  RewriteRule ^Halterung/H_Gasrohr6058-Gasrohrhalterung\.html$ https://www.baumann-entwicklungen.de/products/halterung/61 [R=301,L]
+  RewriteRule ^Halterung/H_Gasrohr6321-Gasrohrhalterung\.html$ https://www.baumann-entwicklungen.de/products/halterung/63 [R=301,L]
+  RewriteRule ^Halterung/H_Gasrohr6322-Gasrohrhalterung\.html$ https://www.baumann-entwicklungen.de/products/halterung/62 [R=301,L]
+  RewriteRule ^Halterung/H_Halter6291-Halter\.html$ https://www.baumann-entwicklungen.de/products/halterung/74 [R=301,L]
+  RewriteRule ^Halterung/H_Halter6382-Halter-Heizungsrohr\.html$ https://www.baumann-entwicklungen.de/products/halterung/75 [R=301,L]
+  RewriteRule ^Halterung/H_Halter6394-3fach-Schlauchhalter\.html$ https://www.baumann-entwicklungen.de/products/halterung/73 [R=301,L]
+  RewriteRule ^Halterung/H_Halterung6211-Halterung-Hoehenverstellbar\.html$ https://www.baumann-entwicklungen.de/products/halterung/59 [R=301,L]
+  RewriteRule ^Halterung/H_Halterung6212-Halterung-Hoehenverstellbar\.html$ https://www.baumann-entwicklungen.de/products/halterung/59 [R=301,L]
+  RewriteRule ^Halterung/H_Karabiner2405-Karabinerhaken\.html$ https://www.baumann-entwicklungen.de/products/halterung/89 [R=301,L]
+  RewriteRule ^Halterung/H_Kleiderstangenhalter-6248\.html$ https://www.baumann-entwicklungen.de/products/halterung/85 [R=301,L]
+  RewriteRule ^Halterung/H_Kurbel6146-Kurbelhalter\.html$ https://www.baumann-entwicklungen.de/products/halterung/65 [R=301,L]
+  RewriteRule ^Halterung/H_Rundstab6306-Kindersicherung\.html$ https://www.baumann-entwicklungen.de/products/halterung/83 [R=301,L]
+  RewriteRule ^Halterung/H_Schelle6116-Schelle-Heizungsrohr\.html$ https://www.baumann-entwicklungen.de/products/halterung/71 [R=301,L]
+  RewriteRule ^Halterung/H_T-Verbinder6423-\.html$ https://www.baumann-entwicklungen.de/products/halterung/84 [R=301,L]
+  RewriteRule ^Halterung/H_Trocken6256-Trockenstangenhalter\.html$ https://www.baumann-entwicklungen.de/products/halterung/86 [R=301,L]
+  RewriteRule ^Halterung/H_Tuer1229-Tuerverriegelung\.html$ https://www.baumann-entwicklungen.de/products/halterung/88 [R=301,L]
+  RewriteRule ^Halterung/H_Tuer6118-Tuersteller\.html$ https://www.baumann-entwicklungen.de/products/halterung/56 [R=301,L]
+  RewriteRule ^Halterung/H_Tuer6182-Tuersteller\.html$ https://www.baumann-entwicklungen.de/products/halterung/56 [R=301,L]
+  RewriteRule ^Halterung/H_Winkelhalter.*6411.*\.html$ https://www.baumann-entwicklungen.de/products/halterung/81 [R=301,L]
+
+  RewriteRule ^Lueftung/Auswahl_Lueftung\.html$ https://www.baumann-entwicklungen.de/products/lueftung [R=301,L]
+  RewriteRule ^Lueftung/L_Abdeck6077-Abdeckrosette\.html$ https://www.baumann-entwicklungen.de/products/lueftung/110 [R=301,L]
+  RewriteRule ^Lueftung/L_Abdeck6310-Abdeckkappe\.html$ https://www.baumann-entwicklungen.de/products/lueftung/112 [R=301,L]
+  RewriteRule ^Lueftung/L_Clip4573-Clipduese\.html$ https://www.baumann-entwicklungen.de/products/lueftung/102 [R=301,L]
+  RewriteRule ^Lueftung/L_Gitter6108-Belueftungsgitter\.html$ https://www.baumann-entwicklungen.de/products/lueftung/103 [R=301,L]
+  RewriteRule ^Lueftung/L_Heizung6142-Heizungsrohr-Reduzierung\.html$ https://www.baumann-entwicklungen.de/products/lueftung/106 [R=301,L]
+  RewriteRule ^Lueftung/L_Muffe6149-Verbindungsmuffe\.html$ https://www.baumann-entwicklungen.de/products/lueftung/105 [R=301,L]
+  RewriteRule ^Lueftung/L_Rohr6216-Rohrverbinder\.html$ https://www.baumann-entwicklungen.de/products/lueftung/108 [R=301,L]
+  RewriteRule ^Lueftung/L_Warm6309-Warmluftuebergang\.html$ https://www.baumann-entwicklungen.de/products/lueftung/107 [R=301,L]
+
+  RewriteRule ^Moebel/Auswahl_Moebel\.html$ https://www.baumann-entwicklungen.de/products/moebel [R=301,L]
+  RewriteRule ^Moebel/M_Abdeck6050-Abdeckkappe\.html$ https://www.baumann-entwicklungen.de/products/moebel/54 [R=301,L]
+  RewriteRule ^Moebel/M_Abdeck6211-Abdeckkappe\.html$ https://www.baumann-entwicklungen.de/products/moebel/55 [R=301,L]
+  RewriteRule ^Moebel/M_Abstand6173-Abstandhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/32 [R=301,L]
+  RewriteRule ^Moebel/M_Abstand6204-Abstandhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/33 [R=301,L]
+  RewriteRule ^Moebel/M_Anschlag.*6418.*\.html$ https://www.baumann-entwicklungen.de/products/moebel/4 [R=301,L]
+  RewriteRule ^Moebel/M_Auflagewinkel.*6419.*\.html$ https://www.baumann-entwicklungen.de/products/moebel/14 [R=301,L]
+  RewriteRule ^Moebel/M_Auflagwinkel.*6425.*\.html$ https://www.baumann-entwicklungen.de/products/moebel/13 [R=301,L]
+  RewriteRule ^Moebel/M_Ausgleich_dis-Ausgleichsdistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/25 [R=301,L]
+  RewriteRule ^Moebel/M_Befestigung6272-Befestigungsclip\.html$ https://www.baumann-entwicklungen.de/products/moebel/49 [R=301,L]
+  RewriteRule ^Moebel/M_Befestigung6282-Befestigungsclip\.html$ https://www.baumann-entwicklungen.de/products/moebel/49 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz4629-Distanzbuechse\.html$ https://www.baumann-entwicklungen.de/products/moebel/52 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz6217-Distanzscheibe\.html$ https://www.baumann-entwicklungen.de/products/moebel/53 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz6226-Distanzverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/31 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz6285-Distanzklotz\.html$ https://www.baumann-entwicklungen.de/products/moebel/51 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz6308-Moebeldistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/41 [R=301,L]
+  RewriteRule ^Moebel/M_Distanz6311-Distanzbuechse\.html$ https://www.baumann-entwicklungen.de/products/moebel/52 [R=301,L]
+  RewriteRule ^Moebel/M_Duebel6232-Bodenduebel\.html$ https://www.baumann-entwicklungen.de/products/moebel/34 [R=301,L]
+  RewriteRule ^Moebel/M_Duebel6373-Duebel\.html$ https://www.baumann-entwicklungen.de/products/moebel/35 [R=301,L]
+  RewriteRule ^Moebel/M_ESH6348-Einsteckhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/23 [R=301,L]
+  RewriteRule ^Moebel/M_ESV6218-Einsteckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/16 [R=301,L]
+  RewriteRule ^Moebel/M_ESV6315-Einsteckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/11 [R=301,L]
+  RewriteRule ^Moebel/M_EV6036-Eckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/20 [R=301,L]
+  RewriteRule ^Moebel/M_EV6192-Eckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/22 [R=301,L]
+  RewriteRule ^Moebel/M_EV6227-Eckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/30 [R=301,L]
+  RewriteRule ^Moebel/M_EV6368-Eckverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/21 [R=301,L]
+  RewriteRule ^Moebel/M_FBT6175-Fachbodentraeger\.html$ https://www.baumann-entwicklungen.de/products/moebel/7 [R=301,L]
+  RewriteRule ^Moebel/M_FBT6194-Fachbodentraeger\.html$ https://www.baumann-entwicklungen.de/products/moebel/9 [R=301,L]
+  RewriteRule ^Moebel/M_FBT6269-Fachbodentraeger\.html$ https://www.baumann-entwicklungen.de/products/moebel/8 [R=301,L]
+  RewriteRule ^Moebel/M_Fenster6397-Fensterecke\.html$ https://www.baumann-entwicklungen.de/products/moebel/26 [R=301,L]
+  RewriteRule ^Moebel/M_Lappen6113-Lappenscharnier\.html$ https://www.baumann-entwicklungen.de/products/moebel/48 [R=301,L]
+  RewriteRule ^Moebel/M_Regal6174-Regalbodenhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/12 [R=301,L]
+  RewriteRule ^Moebel/M_Relinghalter-Relinghalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/24 [R=301,L]
+  RewriteRule ^Moebel/M_Schliesskeil-Schliesskeil\.html$ https://www.baumann-entwicklungen.de/products/moebel [R=301,L]
+  RewriteRule ^Moebel/M_Schloss4272-Schlossmontageplatte\.html$ https://www.baumann-entwicklungen.de/products/moebel/46 [R=301,L]
+  RewriteRule ^Moebel/M_Schlossunterlage-Schlossunterlage\.html$ https://www.baumann-entwicklungen.de/products/moebel/6 [R=301,L]
+  RewriteRule ^Moebel/M_Schutzecke6270-Schutzecke\.html$ https://www.baumann-entwicklungen.de/products/moebel/44 [R=301,L]
+  RewriteRule ^Moebel/M_Schutzecke6271-Schutzecke\.html$ https://www.baumann-entwicklungen.de/products/moebel/45 [R=301,L]
+  RewriteRule ^Moebel/M_Sk6089-Daempfung\.html$ https://www.baumann-entwicklungen.de/products/moebel/3 [R=301,L]
+  RewriteRule ^Moebel/M_Sk6293-Schliesskeil\.html$ https://www.baumann-entwicklungen.de/products/moebel/2 [R=301,L]
+  RewriteRule ^Moebel/M_Truhe6047-Belueftungsdistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/38 [R=301,L]
+  RewriteRule ^Moebel/M_Truhe6090-Belueftungsdistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/40 [R=301,L]
+  RewriteRule ^Moebel/M_Truhe6195-Belueftungsdistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/39 [R=301,L]
+  RewriteRule ^Moebel/M_Truhe6200-Belueftungsdistanz\.html$ https://www.baumann-entwicklungen.de/products/moebel/37 [R=301,L]
+  RewriteRule ^Moebel/M_Truhe6236-Truhendeckelauflage\.html$ https://www.baumann-entwicklungen.de/products/moebel/27 [R=301,L]
+  RewriteRule ^Moebel/M_TWH6019-Trennwandhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/42 [R=301,L]
+  RewriteRule ^Moebel/M_TWH6038-Trennwandhalter\.html$ https://www.baumann-entwicklungen.de/products/moebel/43 [R=301,L]
+  RewriteRule ^Moebel/M_Verbinder6069-Moebelverbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/47 [R=301,L]
+  RewriteRule ^Moebel/M_Verbinder6228-Verbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/28 [R=301,L]
+  RewriteRule ^Moebel/M_Verbinder6240-Verbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/36 [R=301,L]
+  RewriteRule ^Moebel/M_Verbinder6390-Verbinder\.html$ https://www.baumann-entwicklungen.de/products/moebel/29 [R=301,L]
+  RewriteRule ^Moebel/M_Verriegelung631-Verriegelung\.html$ https://www.baumann-entwicklungen.de/products/moebel/50 [R=301,L]
+  RewriteRule ^Moebel/M_Winkel6052-Holzleisten-Auflagewinkel\.html$ https://www.baumann-entwicklungen.de/products/moebel/15 [R=301,L]
+  RewriteRule ^Moebel/M_Winkel6283-Befestigungswinkel\.html$ https://www.baumann-entwicklungen.de/products/moebel/19 [R=301,L]
+  RewriteRule ^Moebel/M_Winkel6284-Universal-Auflagewinkel\.html$ https://www.baumann-entwicklungen.de/products/moebel/17 [R=301,L]
+  RewriteRule ^Moebel/M_Winkel6314-Befestigungswinkel\.html$ https://www.baumann-entwicklungen.de/products/moebel/18 [R=301,L]
+
+  RewriteRule ^Wasser/Auswahl_Wasser\.html$ https://www.baumann-entwicklungen.de/products/wasser [R=301,L]
+  RewriteRule ^Wasser/W_Knick6153-Knickschutz\.html$ https://www.baumann-entwicklungen.de/products/wasser/96 [R=301,L]
+  RewriteRule ^Wasser/W_Tank6044-Tankdichtung\.html$ https://www.baumann-entwicklungen.de/products/wasser/93 [R=301,L]
+  RewriteRule ^Wasser/W_Tank6068-Tankeinlaufdichtung\.html$ https://www.baumann-entwicklungen.de/products/wasser/94 [R=301,L]
+  RewriteRule ^Wasser/W_Tank6143-Tankdichtung\.html$ https://www.baumann-entwicklungen.de/products/wasser/93 [R=301,L]
+
   # 1. Non-www → www (HTTP und HTTPS)
   #    Direkt auf https://www.* leiten → vermeidet Doppel-Redirect (non-www-http → non-www-https → www-https)
+  #    The target comes from THE_REQUEST: with MultiViews (always on at IONOS)
+  #    $1 would already be the file name, e.g. /products/moebel.html.
   RewriteCond %{HTTP_HOST} ^baumann-entwicklungen\.de$ [NC]
-  RewriteRule ^(.*)$ https://www.baumann-entwicklungen.de/$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/[^\s?]*?)/?(?:index\.html|\.html)?/?[\s?]
+  RewriteRule ^ https://www.baumann-entwicklungen.de%1 [R=301,L,NE]
 
   # 2. HTTP → HTTPS (nur für www-Domain, da Non-www bereits in Regel 1 behandelt)
   #    1und1/IONOS terminiert SSL am Load Balancer → %{HTTPS} ist immer "off".
@@ -29,20 +162,25 @@ DirectorySlash Off
   #    Nur weiterleiten wenn BEIDE Bedingungen erfüllt sind (kein Loop).
   RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
   RewriteCond %{HTTPS} off
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/[^\s?]*?)/?(?:index\.html|\.html)?/?[\s?]
+  RewriteRule ^ https://%{HTTP_HOST}%1 [R=301,L,NE]
 
   # 3. /xxx/index.html → /xxx/ (Duplikat-Prävention für Google)
   #    Behebt: "Duplikat – /index.html" in Google Search Console
-  RewriteCond %{THE_REQUEST} \s/(.*)index\.html[\s?] [NC]
-  RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/(?:([^\s?]+)/)?index\.html[\s?] [NC]
+  RewriteRule ^ https://www.baumann-entwicklungen.de/%1 [R=301,L,NE]
 
   # 4. /xxx.html → /xxx (Duplikat-Prävention für Google)
   #    Direkt aufgerufene .html-URLs auf die Clean-URL umleiten.
   #    %{THE_REQUEST} enthält die Original-Anfrage des Browsers und ändert sich
   #    durch interne Rewrites (Regel 7) nicht → kein Redirect-Loop.
   #    Muss NACH Regel 3 stehen, damit /xxx/index.html auf /xxx/ statt /xxx/index landet.
-  RewriteCond %{THE_REQUEST} \s/(.+)\.html[\s?] [NC]
-  RewriteRule ^ /%1 [R=301,L]
+  #    Only for existing files, so unknown .html URLs get their 404 right away.
+  #    Apache fetches /404.html internally for them, which must not match either.
+  RewriteCond %{REQUEST_URI} !^/404\.html$
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/([^\s?]+)\.html/?[\s?] [NC]
+  RewriteRule ^ https://www.baumann-entwicklungen.de/%1 [R=301,L,NE]
 
   # 5. Trailing Slash entfernen (alles außer Root)
   #    Greift auch für Seiten, die als .html exportiert sind
@@ -50,7 +188,8 @@ DirectorySlash Off
   #    Muss VOR den internen Serve-Regeln stehen: Apache trennt bei
   #    /products/moebel/1/ den Slash als PATH_INFO ab, wodurch Regel 7 sonst
   #    endlos .html anhängt (Rewrite-Loop → 500).
-  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s(/[^\s?]+)/[\s?]
+  RewriteRule ^ https://www.baumann-entwicklungen.de%1 [R=301,L,NE]
 
   # 6. directory/index.html bedienen falls vorhanden (intern, kein Redirect)
   #    Greift wenn Next.js die Seite als Verzeichnis mit index.html exportiert
@@ -61,15 +200,18 @@ DirectorySlash Off
   # 7. .html Datei bedienen falls vorhanden (intern, kein Redirect)
   #    Greift für /products/elektro → products/elektro.html
   #    %{REQUEST_FILENAME} statt %{DOCUMENT_ROOT}%{REQUEST_URI} → zuverlässiger auf IONOS
+  #    PATH_INFO must be empty, otherwise /products/moebel/1/foo loops (HTTP 500).
+  RewriteCond %{PATH_INFO} ^$
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ /$1.html [L]
 </IfModule>
 
 # --- Komprimierung (gzip) ---
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript
+  # IONOS serves scripts as text/javascript
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript
   AddOutputFilterByType DEFLATE application/json application/xml text/xml
-  AddOutputFilterByType DEFLATE font/woff font/woff2 image/svg+xml
+  AddOutputFilterByType DEFLATE image/svg+xml image/x-icon image/vnd.microsoft.icon
 </IfModule>
 
 # --- Browser-Cache ---
@@ -78,6 +220,7 @@ DirectorySlash Off
   ExpiresByType font/woff              "access plus 1 year"
   ExpiresByType font/woff2             "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript        "access plus 1 year"
   ExpiresByType text/css               "access plus 1 year"
   ExpiresByType image/png              "access plus 1 week"
   ExpiresByType image/jpeg             "access plus 1 week"
@@ -88,7 +231,14 @@ DirectorySlash Off
   ExpiresByType text/html              "access plus 0 seconds"
 </IfModule>
 
+# mod_deflate appends -gzip to the ETag, so browsers never get a 304 for it.
+# Last-Modified does the job instead.
+FileETag None
+
 <IfModule mod_headers.c>
+  Header unset ETag
+  Header always set Strict-Transport-Security "max-age=31536000"
+
   <FilesMatch "\.(woff|woff2|ttf|js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>

@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "jest",
     "build": "next build && node scripts/update-lastmod.js && next-sitemap && node scripts/generate-image-sitemap.js",
+    "indexnow": "node scripts/submit-indexnow.js",
     "start": "next start",
     "lint": "next lint",
     "test": "jest",

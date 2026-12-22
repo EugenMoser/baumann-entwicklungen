@@ -1,8 +1,16 @@
 import styled from "styled-components";
 
+import PageHead from "../components/PageHead";
+import { strings } from "../helpers/strings";
+
 function Privacy() {
   return (
     <>
+      <PageHead
+        title={`Datenschutz | ${strings.brandName}`}
+        description="Datenschutzhinweise und Haftungsausschluss der Website von Tilo Baumann Spritzgussteile in Gestratz."
+        path="/privacy"
+      />
       <StyledH1>Datenschutz</StyledH1>
       <StyledH2>Haftungsausschluss:</StyledH2>
 

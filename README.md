@@ -27,6 +27,7 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 │   ├── quality.js          # Qualitätsseite
 │   ├── imprint.js          # Impressum
 │   ├── privacy.js          # Datenschutz
+│   ├── 404.js              # Fehlerseite
 │   └── api/                # API-Route (derzeit ohne Funktion: `output: "export"` sperrt API-Routen)
 ├── components/             # Wiederverwendbare UI-Komponenten
 │   ├── Articles/           # Artikelliste / Produktartikel
@@ -54,8 +55,9 @@ Unternehmenswebsite der Tilo Baumann Spritzgussteile e.K. – gebaut mit **Next.
 │   ├── images/
 │   └── certificates/
 ├── scripts/                # Build-Hilfsskripte
-│   └── generate-image-sitemap.js
-├── .htaccess               # Apache-Konfiguration (Root-Verzeichnis, Redirect non-www → www)
+│   ├── generate-image-sitemap.js
+│   ├── submit-indexnow.js  # nach dem Upload: npm run indexnow
+│   └── update-lastmod.js
 ├── next.config.js          # Next.js-Konfiguration
 ├── next-sitemap.config.js  # Sitemap-Konfiguration
 └── out/                    # Statischer Build-Output (wird deployed)
@@ -107,63 +109,53 @@ npm run build
 Dieser Befehl führt zuerst die Tests aus (`prebuild`), danach folgende Schritte:
 1. `next build` – kompiliert die App und erzeugt durch `output: "export"` in
    `next.config.js` direkt den statischen HTML/CSS/JS-Export im Ordner `out/`
-2. `next-sitemap` – generiert `sitemap.xml` und `robots.txt` in `out/`
-3. `node scripts/generate-image-sitemap.js` – erstellt zusätzlich `sitemap-images.xml`
+2. `node scripts/update-lastmod.js` – pflegt die Änderungsdaten je Seite in `sitemap-lastmod.json`
+3. `next-sitemap` – generiert `sitemap.xml` und `robots.txt` in `out/`
+4. `node scripts/generate-image-sitemap.js` – erstellt zusätzlich `sitemap-images.xml`
 
 ### Deployment
 
 Den Inhalt des `out/`-Verzeichnisses per FTP/SFTP auf den IONOS-Webspace hochladen. Die `public/.htaccess` wird automatisch mit ins `out/`-Verzeichnis kopiert (Next.js kopiert alles aus `public/` in den Export-Output).
 
+Nach dem Upload `npm run indexnow` ausführen. Das Skript meldet die Seiten mit dem neuesten Änderungsdatum an Bing und andere IndexNow-Suchmaschinen (Google nimmt nicht teil). Lagen mehrere Builds zwischen zwei Uploads, das Datum des letzten Uploads angeben: `npm run indexnow -- 2026-12-22`. `sitemap-lastmod.json` aus dem Build committen, der live gegangen ist.
+
 ---
 
 ## Apache-Konfiguration (.htaccess)
-
-Das Projekt verwendet zwei `.htaccess`-Dateien für unterschiedliche Ebenen des Webspaces.
-
-### `.htaccess` (Root-Verzeichnis des Projekts)
-
-Diese Datei wird **nicht** automatisch deployed. Sie muss manuell im Root-Verzeichnis des Webspaces platziert werden (eine Ebene oberhalb des Webroots), falls der Hoster dies erlaubt.
-
-**Funktion:** Leitet alle Anfragen ohne `www` auf die `www`-Variante weiter (301 Permanent Redirect).
-
-```apacheconf
-RewriteCond %{HTTP_HOST} ^baumann-entwicklungen\.de [NC]
-RewriteRule ^(.*)$ https://www.baumann-entwicklungen.de/$1 [R=301,L]
-```
-
----
 
 ### `public/.htaccess` (wird mit deployed → `out/.htaccess`)
 
 Diese Datei liegt in `public/` und landet dadurch automatisch im `out/`-Verzeichnis (dem eigentlichen Webroot). Sie ist die Haupt-Serverkonfiguration und enthält folgende Bereiche:
 
-#### 1. HTTP → HTTPS-Redirect (Regel 1)
+#### 1. Weiterleitungen
 
-IONOS terminiert SSL am Load Balancer, daher ist `%{HTTPS}` serverseitig immer `off`. Die Weiterleitung prüft zusätzlich den `X-Forwarded-Proto`-Header, um eine Redirect-Schleife zu vermeiden.
+Jede Variante einer Adresse führt mit genau einem 301 auf `https://www.…` ohne `.html` und ohne Slash am Ende:
 
-#### 2. Statisches Next.js-Export-Routing (Regeln 2–5)
-
-Next.js exportiert Seiten entweder als `seite.html` oder als `seite/index.html`. Da kein Node.js-Server läuft, übernimmt Apache das URL-Routing:
-
-| Regel | Beschreibung |
+| Block | Beschreibung |
 |---|---|
-| Regel 2 | `/xxx/index.html` → `/xxx/` (Duplikat-Prävention für Google Search Console) |
-| Regel 3 | Internes Rewrite: Verzeichnis mit `index.html` wird korrekt bedient |
-| Regel 4 | Internes Rewrite: `/seite` → `seite.html` (kein Redirect, transparent für den Browser) |
-| Regel 5 | Trailing Slash entfernen: `/seite/` → `/seite/` (301), danach greift Regel 4 |
+| Aliasse | `/impressum`, `/kontakt`, `/datenschutz`, `/qualitaet`, `/products` |
+| Alte Website | Adressen der Vorgänger-Website (`/Moebel/M_….html`) auf die heutigen Produktseiten |
+| Regel 1–2 | ohne `www` und `http` → `https://www.…` |
+| Regel 3–5 | `index.html`, `.html` und Slash am Ende entfernen |
 
-`DirectorySlash Off` verhindert eine Redirect-Schleife, die entstehen würde, wenn `mod_dir` vor dem Rewrite-Modul automatisch einen Slash anhängt.
+IONOS terminiert SSL am Load Balancer, daher ist `%{HTTPS}` serverseitig immer `off`. Die Weiterleitung prüft zusätzlich `X-Forwarded-Proto`, um eine Schleife zu vermeiden.
+
+#### 2. Statisches Next.js-Export-Routing (Regeln 6–7)
+
+Da kein Node.js-Server läuft, liefert Apache für `/seite` intern `seite.html` aus. `DirectorySlash Off` verhindert eine Schleife mit Regel 5.
+
+> **Keine `Options`-Zeile ergänzen** (auch nicht `Options -MultiViews`): Erlaubt IONOS das nicht, antwortet die ganze Website mit HTTP 500.
 
 #### 3. Komprimierung (gzip)
 
-`mod_deflate` komprimiert HTML, CSS, JavaScript, JSON, XML, SVG und Web-Fonts.
+`mod_deflate` komprimiert HTML, CSS, JavaScript, JSON, XML, Text und SVG.
 
 #### 4. Browser-Caching
 
 | Ressourcentyp | Cache-Dauer | Begründung |
 |---|---|---|
 | Fonts, JS, CSS | 1 Jahr (`immutable`) | Next.js versieht diese Dateien mit Content-Hash im Dateinamen |
-| Bilder | 1 Woche + `stale-while-revalidate` | Selten geändert, aber keine Hash-basierten Namen |
+| Bilder | 1 Tag + `stale-while-revalidate` | Selten geändert, aber keine Hash-basierten Namen |
 | HTML | Kein Cache (`no-cache`) | Damit Inhaltsänderungen sofort sichtbar sind |
 
 ---

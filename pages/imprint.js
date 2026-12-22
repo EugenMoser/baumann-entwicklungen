@@ -1,11 +1,17 @@
 import Link from "next/link";
 import styled from "styled-components";
 
+import PageHead from "../components/PageHead";
 import { strings } from "../helpers/strings";
 
 function Imprint() {
   return (
     <>
+      <PageHead
+        title={`Impressum | ${strings.brandName}`}
+        description="Impressum der Tilo Baumann Spritzgussteile e.K., Brugg 39, 88167 Gestratz: Inhaber, Kontakt, Handelsregister und Umsatzsteuer-ID."
+        path="/imprint"
+      />
       <StyledH1>{strings.imprint}</StyledH1>
       <StyledAddress>
         <h2>{strings.imprintAdress}</h2>
