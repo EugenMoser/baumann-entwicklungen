@@ -4,7 +4,8 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
-RUN npm ci
+# Coolify may set NODE_ENV=production, which would leave out the build tools.
+RUN npm ci --include=dev
 COPY . .
 RUN npm run build
 
