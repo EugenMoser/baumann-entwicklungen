@@ -72,9 +72,12 @@ test("visible texts have no stray whitespace", () => {
   expect(stray).toEqual([]);
 });
 
-test("the tank seal 93 does not claim a KTW-BWGL test", () => {
-  // Confirmed by the customer: its TPE compound is not tested, unlike the
-  // other water products that carry the label.
-  const tankSeal = products.find((product) => product.product_id === 93);
-  expect(JSON.stringify(tankSeal)).not.toMatch(/KTW/);
+test("only the confirmed products claim a KTW-BWGL test", () => {
+  // Confirmed by the customer. The tank seal (93) is a TPE compound without
+  // the test. The intro of the water area in helpers/constants.js names the
+  // same products, so change both together.
+  const ids = products
+    .filter((product) => JSON.stringify(product).includes("KTW-BWGL"))
+    .map((product) => product.product_id);
+  expect(ids).toEqual([90, 91, 92, 94, 95]);
 });

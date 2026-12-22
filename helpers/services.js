@@ -153,6 +153,21 @@ function toProductTeaser(product) {
 }
 
 /**
+ * Reduces a product to the fields that lists and the search need, so the
+ * homepage and category pages do not ship the full records to the browser.
+ */
+function toListProduct(product) {
+  return {
+    ...toProductTeaser(product),
+    product_description2: product.product_description2 ?? "",
+    prio: product.prio,
+    articles: product.articles.map(({ article_number }) => ({
+      article_number,
+    })),
+  };
+}
+
+/**
  * Formats a quantity with dots as thousands separators (German notation).
  */
 function formatThousands(value) {
@@ -190,5 +205,6 @@ export {
   getArticlePackagingUnits,
   getProductsByCategory,
   getRelatedProducts,
+  toListProduct,
   toProductTeaser,
 };

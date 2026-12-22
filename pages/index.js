@@ -7,14 +7,13 @@ import styled from "styled-components";
 import Icon from "@mdi/react";
 
 import ProductList from "../components/ProductList";
-import { baseUrl, sections } from "../helpers/constants";
+import { baseUrl, fieldsOfUse, sections } from "../helpers/constants";
 import { getAllProducts } from "../helpers/products";
-import { findProducts } from "../helpers/services";
+import { findProducts, toListProduct } from "../helpers/services";
 import { strings } from "../helpers/strings";
 
 export async function getStaticProps() {
-  const products = getAllProducts();
-  return { props: { staticProducts: products } };
+  return { props: { staticProducts: getAllProducts().map(toListProduct) } };
 }
 
 function Home({ staticProducts, searchInputText, setSearchInputText }) {
@@ -82,70 +81,80 @@ function Home({ staticProducts, searchInputText, setSearchInputText }) {
 }
 
 function HomeHead() {
-  const organizationData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Tilo Baumann Spritzgussteile e.K.",
-    alternateName: "Baumann Entwicklungen",
-    url: baseUrl,
-    logo: `${baseUrl}/images/baumann_logo_optimiert.png`,
-    description: strings.companyDescription,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: strings.street,
-      addressLocality: strings.city,
-      postalCode: strings.postalCode,
-      addressCountry: "DE",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: strings.phoneNumber,
-      contactType: "customer service",
-      availableLanguage: "German",
-    },
-    email: strings.mailAddress,
-    sameAs: [],
-  };
+  const title = `${strings.brandName} | Kunststoffteile für Caravan & Möbel`;
+  const logoUrl = `${baseUrl}/images/baumann_logo_optimiert.png`;
+  const organizationId = `${baseUrl}/#organization`;
+  const alternateName = ["Baumann Spritzgussteile", "Baumann Entwicklungen"];
 
-  const websiteData = {
+  // One graph with stable @ids, so search engines and AI systems can tell that
+  // all names, addresses and pages belong to the same company.
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Baumann Entwicklungen - Kunststoffspritzgussteile",
-    url: baseUrl,
-    description: strings.companyDescription,
-    publisher: {
-      "@type": "Organization",
-      name: "Tilo Baumann Spritzgussteile e.K.",
-    },
-  };
-
-  const categoriesData = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Produktbereiche",
-    description:
-      "Übersicht aller Produktbereiche von Baumann Entwicklungen",
-    itemListElement: sections.map((section, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: section.name,
-      url: `${baseUrl}/products/${section.category}`,
-    })),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: strings.brandName,
+        legalName: strings.company,
+        alternateName,
+        url: baseUrl,
+        logo: {
+          "@type": "ImageObject",
+          url: logoUrl,
+          width: 2004,
+          height: 397,
+        },
+        description: strings.companyDescription,
+        foundingDate: "1984",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: strings.street,
+          postalCode: strings.postalCode,
+          addressLocality: strings.city,
+          addressRegion: "Bayern",
+          addressCountry: "DE",
+        },
+        telephone: strings.displayPhoneNumber,
+        faxNumber: strings.displayFaxNumber,
+        email: strings.mailAddress,
+        vatID: "DE247636303",
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "Handelsregister",
+          value: `${strings.imprintRegisterCourt} ${strings.imprintRegisterNumber}`,
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: strings.displayPhoneNumber,
+          email: strings.mailAddress,
+          availableLanguage: "German",
+        },
+        // Verified Google Business Profile
+        sameAs: ["https://maps.google.com/?cid=15708627138843628156"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: strings.brandName,
+        alternateName,
+        inLanguage: "de-DE",
+        publisher: { "@id": organizationId },
+      },
+    ],
   };
 
   return (
     <Head>
-      <title>
-        {strings.company} | Kunststoffspritzgussteile für Caravan &
-        Möbelindustrie
-      </title>
+      <title>{title}</title>
       <meta
         name="description"
         content={strings.seoDescription}
       />
       <meta
         name="keywords"
-        content={strings.companyKeywords}
+        content={`${strings.companyKeywords}, ${fieldsOfUse}`}
       />
       <link
         rel="canonical"
@@ -154,10 +163,6 @@ function HomeHead() {
       <meta
         name="robots"
         content="index, follow"
-      />
-      <link
-        rel="icon"
-        href="/favicon.ico"
       />
 
       {/* Open Graph */}
@@ -171,7 +176,7 @@ function HomeHead() {
       />
       <meta
         property="og:title"
-        content={strings.company}
+        content={title}
       />
       <meta
         property="og:description"
@@ -179,49 +184,35 @@ function HomeHead() {
       />
       <meta
         property="og:site_name"
-        content="Baumann Entwicklungen"
+        content={strings.brandName}
       />
       <meta
         property="og:image"
-        content={`${baseUrl}/images/baumann_logo_optimiert.png`}
+        content={logoUrl}
       />
 
       {/* Twitter */}
       <meta
-        property="twitter:card"
+        name="twitter:card"
         content="summary_large_image"
       />
       <meta
-        property="twitter:url"
-        content={baseUrl}
+        name="twitter:title"
+        content={title}
       />
       <meta
-        property="twitter:title"
-        content={strings.company}
-      />
-      <meta
-        property="twitter:description"
+        name="twitter:description"
         content={strings.seoDescription}
       />
       <meta
-        property="twitter:image"
-        content={`${baseUrl}/images/baumann_logo_optimiert.png`}
+        name="twitter:image"
+        content={logoUrl}
       />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationData),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(categoriesData),
+          __html: JSON.stringify(structuredData),
         }}
       />
     </Head>
