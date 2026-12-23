@@ -4,7 +4,6 @@ const nextConfig = {
   // das in 13.5 deprecated ist. `next build` schreibt direkt nach out/.
   output: "export",
   reactStrictMode: true,
-  swcMinify: true,
   compiler: {
     styledComponents: true,
   },
